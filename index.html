@@ -37,7 +37,10 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
 .kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
 .title{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(2.4rem,11vw,4.2rem);line-height:1;text-align:center;color:var(--wine)}
 .title.sm{font-size:clamp(2rem,9vw,3rem);margin-top:4px}
-.name{font-family:var(--script);font-size:clamp(4.2rem,20vw,8rem);line-height:.9;color:var(--rose)}
+.name{font-family:var(--script);font-size:clamp(4.2rem,20vw,8rem);line-height:1;padding:0 .2em;color:var(--rose);
+  background:linear-gradient(100deg,var(--rose) 25%,#ff8fb0 42%,var(--gold) 50%,#ff8fb0 58%,var(--rose) 75%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4.5s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
 .hint{font-size:14px;color:var(--muted);text-align:center}
 .scroll-cue{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;animation:bob 1.6s ease-in-out infinite;opacity:0;transition:opacity .6s}
@@ -65,7 +68,7 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
 #hbd{position:relative;z-index:2;text-align:center;opacity:0}
 #hbd .kicker{color:#ffe1a8}
 #hbd .title{color:#fff;font-size:clamp(2.2rem,10vw,3.6rem)}
-#hbd .name{color:#fff;text-shadow:0 4px 24px rgba(125,17,49,.45)}
+#hbd .name{background-image:linear-gradient(100deg,#fff 30%,#ffe1a8 50%,#fff 70%);filter:drop-shadow(0 4px 18px rgba(125,17,49,.45))}
 #ageWrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;touch-action:none}
 #age{font-family:var(--display);font-weight:900;font-size:clamp(6rem,min(40vw,30dvh),14rem);line-height:1;font-variant-numeric:tabular-nums;
   color:#fff;opacity:.35;transition:opacity .3s,text-shadow .3s;user-select:none;-webkit-user-select:none}
@@ -125,7 +128,6 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
 #qOpts button.picked{background:var(--rose);border-color:var(--rose);color:#fff}
 #qReply{font-family:var(--hand);font-weight:700;font-size:1.7rem;color:var(--rose);text-align:center;min-height:2.2em;margin-top:12px;line-height:1.05}
 .q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-#qMood{color:var(--rose)}
 #qBar{height:5px;border-radius:3px;background:var(--petal);margin-bottom:18px;overflow:hidden}
 #qBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .4s}
 
@@ -165,6 +167,53 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
 .send{width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:14px}
 #replay{margin-top:16px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff}
 
+/* hero float + sparkles + tap hearts */
+.hero-photo{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px) rotate(-1deg)}}
+.spark{position:absolute;pointer-events:none;color:var(--gold);animation:twinkle 2.6s ease-in-out infinite;z-index:0}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(45deg)}}
+.tap-heart{position:fixed;pointer-events:none;z-index:60;font-size:22px}
+#s-hero > :not(.spark),#s-scratch > :not(.spark),#s-memories > :not(.spark),#s-cake > :not(.spark),#s-chat > :not(.spark),#s-match > :not(.spark){position:relative;z-index:1}
+
+/* ---------- game 1: catch the chatpate ---------- */
+#s-catch{background:linear-gradient(180deg,#ffe4ec,#ffc2d4)}
+.game-box{position:relative;width:min(92vw,400px);height:min(56dvh,470px);margin-top:14px;border-radius:24px;background:linear-gradient(180deg,#fff,#fff1f5);
+  border:4px solid #fff;box-shadow:0 20px 44px rgba(192,18,63,.22);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.g-hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--muted);z-index:3}
+.g-hud b{color:var(--rose);font-size:19px}
+#bowl{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:48px;line-height:1;display:flex;flex-direction:column;align-items:center;z-index:2}
+#bowl small{font-family:var(--hand);font-size:17px;color:var(--rose);font-weight:700}
+.drop{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);pointer-events:none}
+.drop span{font-size:34px;line-height:1;filter:drop-shadow(0 4px 6px rgba(192,18,63,.25))}
+.drop small{font-size:10px;font-weight:600;color:var(--wine);background:#fff;padding:1px 7px;border-radius:8px;margin-top:2px;white-space:nowrap;box-shadow:0 2px 6px rgba(192,18,63,.15)}
+.drop.bad small{color:#6b6b6b}
+.pop{position:absolute;transform:translateX(-50%);font-weight:700;color:var(--rose);font-size:22px;animation:popUp .8s ease-out forwards;pointer-events:none;z-index:3}
+.pop.bad{color:#777}
+@keyframes popUp{to{transform:translate(-50%,-44px);opacity:0}}
+.g-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;padding:14px 30px;border-radius:30px;background:linear-gradient(135deg,var(--pink),var(--rose));
+  color:#fff;font-weight:600;font-size:17px;box-shadow:0 10px 24px rgba(225,29,72,.35);white-space:nowrap}
+.g-btn.again{top:auto;bottom:86px;transform:translateX(-50%)}
+#catchMsg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-bottom:90px;text-align:center;z-index:3;background:rgba(255,241,245,.85)}
+#catchMsg.show{display:flex}
+#catchMsg b{font-family:var(--display);font-weight:900;font-size:2.6rem;color:var(--wine)}
+#catchMsg span{font-family:var(--hand);font-size:1.9rem;color:var(--rose);font-weight:700}
+#catchMsg small{font-size:13px;color:var(--muted)}
+
+/* ---------- game 2: match the moods ---------- */
+#s-match{background:radial-gradient(100% 70% at 50% 0%,#ffc2d4,var(--blush) 70%)}
+#mGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,370px);margin-top:16px}
+.mc{aspect-ratio:4/5;perspective:700px;padding:0}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.mc.open .in,.mc.done .in{transform:rotateY(180deg)}
+.mc .f{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mc .back{background:linear-gradient(135deg,var(--pink),var(--rose));color:#fff;font-size:22px;box-shadow:0 6px 14px rgba(192,18,63,.25)}
+.mc .front{background:#fff;transform:rotateY(180deg);box-shadow:0 6px 14px rgba(192,18,63,.18)}
+.mc .front span{font-size:clamp(24px,8vw,32px);line-height:1}
+.mc .front small{font-size:10px;font-weight:600;color:var(--wine);margin-top:4px}
+.mc.done .front{background:#fff0f5;box-shadow:0 0 0 2px var(--pink),0 6px 14px rgba(192,18,63,.18)}
+#mLine{font-family:var(--hand);font-weight:700;font-size:1.5rem;color:var(--rose);text-align:center;min-height:2.3em;margin-top:14px;max-width:360px;line-height:1.1}
+#mAgain{margin-top:6px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 </style>
 </head>
@@ -172,9 +221,9 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
 
 <!-- before her birthday: countdown lock -->
 <div id="lock">
-  <div class="kicker">psst… ahile hoina 🤫</div>
+  <div class="kicker">psst… not yet 🤫</div>
   <div id="lockTime">00:00:00</div>
-  <div class="hint">ghadi 0 bhaye pachhi aaunu hai</div>
+  <div class="hint">come back when the clock hits zero</div>
   <button id="peek">sneak peek</button>
 </div>
 
@@ -187,7 +236,7 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
   <section id="s-reveal">
     <div id="revealBg"><img src="photos/sunflowers.jpg" alt=""></div>
     <div id="hbd">
-      <div class="kicker">aaja official bhayo</div>
+      <div class="kicker">it's official</div>
       <div class="title">Happy Birthday</div>
       <div class="name">Niru</div>
     </div>
@@ -198,44 +247,44 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
           <circle cx="22" cy="22" r="19" stroke="rgba(255,225,168,.35)"/>
           <circle id="holdArc" cx="22" cy="22" r="19" stroke="#ffe1a8" stroke-dasharray="119.4" stroke-dashoffset="119.4" stroke-linecap="round"/>
         </svg>
-        <span>thichera rakha</span>
+        <span>press &amp; hold</span>
       </div>
     </div>
-    <div id="introLabel">barsa gandai chhu…</div>
+    <div id="introLabel">counting the years…</div>
     <div id="readout"></div>
-    <div class="scroll-cue" id="cue1">tala scroll ↓</div>
+    <div class="scroll-cue" id="cue1">scroll ↓</div>
   </section>
 
   <!-- 2. hero -->
   <section id="s-hero">
-    <div class="kicker">27 bhayo, drama chai uhi 👑</div>
+    <div class="kicker">27 &amp; still the drama queen</div>
     <div class="hero-photo"><img src="photos/garden2.jpg" alt="Niru"></div>
     <div class="title sm">Happy Birthday</div>
     <div class="name">Niru</div>
-    <div class="hero-line">budi bhayau, buddhi aaena. perfect. 💅</div>
+    <div class="hero-line">older, not wiser. perfect. 💅</div>
   </section>
 
   <!-- 3. scratch card -->
   <section id="s-scratch">
-    <div class="kicker">pahilo gift</div>
-    <div class="title sm">Scratch gara 👇</div>
+    <div class="kicker">your first gift</div>
+    <div class="title sm">Scratch it 👇</div>
     <div class="scratch-box">
       <img src="photos/laugh-closeup.jpg" alt="Niru laughing">
-      <div class="reveal-text">1 free treat 🍫<br>paisa ma tirchhu. expiry chhaina.</div>
+      <div class="reveal-text">1 free plate of chatpate 🌶️<br>paid by me. no expiry.</div>
       <canvas id="scratchCanvas"></canvas>
     </div>
-    <div class="hint" id="scratchHint">aaula le ghasa</div>
+    <div class="hint" id="scratchHint">use your finger</div>
   </section>
 
   <!-- 4. memories -->
   <section id="s-memories">
-    <div class="kicker">sabut haru</div>
+    <div class="kicker">evidence collected</div>
     <div class="title sm">The Niru Files</div>
     <div id="stack">
       <div id="stackDone">
-        <div class="title sm">Sabai photo sakiyo 📸</div>
-        <div class="hint">case closed. timi iconic nai ho.</div>
-        <button class="round" id="again" style="width:auto;padding:0 22px;border-radius:26px;font-size:15px">pheri ↺</button>
+        <div class="title sm">That's all of you 📸</div>
+        <div class="hint">case closed. you're iconic.</div>
+        <button class="round" id="again" style="width:auto;padding:0 22px;border-radius:26px;font-size:15px">again ↺</button>
       </div>
     </div>
     <div class="stack-ui">
@@ -243,15 +292,28 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
       <span id="counter">1 / 31</span>
       <button class="round" id="nextBtn" aria-label="Next">→</button>
     </div>
-    <div class="hint" style="margin-top:10px">photo swipe gara</div>
+    <div class="hint" style="margin-top:10px">swipe the photos</div>
+  </section>
+
+  <!-- game 1 -->
+  <section id="s-catch">
+    <div class="kicker">game 1</div>
+    <div class="title sm">Catch the Chatpate</div>
+    <div class="hint">drag the bowl · 🌶️ +3 · 🫓🍜🍝 +1 · 🥦📵 −2</div>
+    <div class="game-box" id="catchArea">
+      <div class="g-hud"><span>⏱ <b id="catchTime">25</b>s</span><span>score <b id="catchScore">0</b></span></div>
+      <div id="bowl">🥣<small>Niru</small></div>
+      <div id="catchMsg"></div>
+      <button class="g-btn" id="catchStart">start ▶</button>
+    </div>
   </section>
 
   <!-- 5. quiz -->
   <section id="s-quiz">
-    <div class="kicker">27 barsa, 27 prashna</div>
+    <div class="kicker">27 questions for 27 years</div>
     <div class="title sm">The Niru Test</div>
     <div class="quiz-card">
-      <div class="q-top"><span id="qNum">1 / 27</span><span id="qMood">funny</span></div>
+      <div class="q-top"><span id="qNum">1 / 27</span><span>💗</span></div>
       <div id="qBar"><i></i></div>
       <div id="qText"></div>
       <div id="qOpts"></div>
@@ -259,10 +321,20 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
     </div>
   </section>
 
+  <!-- game 2 -->
+  <section id="s-match">
+    <div class="kicker">game 2</div>
+    <div class="title sm">Match Your Moods</div>
+    <div class="hint">find the pairs · moves <b id="mMoves">0</b></div>
+    <div id="mGrid"></div>
+    <div id="mLine"></div>
+    <button id="mAgain">shuffle ↺</button>
+  </section>
+
   <!-- 6. cake -->
   <section id="s-cake">
-    <div class="kicker">wish maaga</div>
-    <div class="title sm">Candle nibhau</div>
+    <div class="kicker">make a wish</div>
+    <div class="title sm">Blow the candles</div>
     <div class="cake">
       <div class="candles">
         <div class="candle"><div class="flame"></div></div>
@@ -273,7 +345,7 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
       <div class="tier t1"><div class="drip"></div></div>
       <div class="tier t2"><div class="drip"></div></div>
     </div>
-    <div id="wishLine">harek flame ma tap gara 🕯️</div>
+    <div id="wishLine">tap each flame 🕯️</div>
   </section>
 
   <!-- 7. chat -->
@@ -291,7 +363,7 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
         </div>
       </div>
     </div>
-    <button id="replay">pheri hera ↺</button>
+    <button id="replay">replay ↺</button>
   </section>
 
 </main>
@@ -305,78 +377,90 @@ const NEW_AGE = 27;
 const BIRTHDAY = new Date(2026, 10, 30, 0, 0, 0);   // 30 Nov 2026, midnight on her phone
 
 const memories = [
-  { img: 'kid',           cap: '6 barsa mai "maile gareko hoina" wala smile ready.' },
-  { img: 'bench',         cap: 'AutoCAD ko t-shirt. AutoCAD kahile kholeko chhaina. Fashion.' },
-  { img: 'mustache',      cap: 'Junga filter era. Sachchai, suhayo.' },
-  { img: 'face-mask',     cap: 'Skincare night ki Avengers join gareko? Thaha chhaina.' },
-  { vid: 'mouse',         cap: 'Musi mode: ON. Chuu chuu. 🐭' },
-  { img: 'laugh-closeup', cap: 'Yo haaso real life ma 10 guna thulo hunchha.' },
-  { img: 'selfie-night',  cap: 'Mitho smile. Pachhadi roast load hudai chha.' },
-  { img: 'pout-wall',     cap: 'Duck face + filter. Laaj zero. Respect.' },
-  { img: 'devil',         cap: 'Sing + junga. Antama asli rup dekhiyo. 😈' },
-  { img: 'silhouette',    cap: 'Chhaya le pani drama gardai chha.' },
-  { img: 'chill-mode',    cap: 'Chashma ma "chill mode". Timi kahile chill bhayeko chhau ra?' },
-  { img: 'bw-laugh',      cap: 'Mero joke ma haaseko. Record ma pahilo ra antim choti.' },
-  { img: 'vibes-glasses', cap: 'Chashma ma "vibes" lekheko. Timile dil mai liyau.' },
-  { img: 'shop',          cap: 'Molmolai face: ON. Pasale: dar le kaamyo.' },
-  { img: 'temple',        cap: 'Mandir ma shanti maagyau. Ani 3 ghanta nonstop guff.' },
-  { img: 'lake1',         cap: 'Selfie maile khiche. Frame chai timile kabja garyau.' },
-  { img: 'lake2',         cap: 'Taal lai yesari herdai, jasto momo ko paisa baaki chha.' },
-  { img: 'lake3',         cap: 'Pachhadi peace sign. Main character tai pani timi nai.' },
+  { img: 'kid',           cap: 'Age 6. Already mastered the "I didn\'t do it" smile.' },
+  { img: 'bench',         cap: 'AutoCAD on the tee. Never opened AutoCAD. Fashion.' },
+  { img: 'mustache',      cap: 'Mustache filter era. Honestly? It suited her.' },
+  { img: 'face-mask',     cap: 'Skincare night or joining the Avengers. Unclear.' },
+  { vid: 'mouse',         cap: 'Musi mode: ON. Squeak squeak. 🐭' },
+  { img: 'laugh-closeup', cap: 'This laugh is 10x louder in real life.' },
+  { img: 'selfie-night',  cap: 'Sweet smile. Mood swing loading in 3… 2… 1…' },
+  { img: 'pout-wall',     cap: 'Duck face. Mood swing #47 of the day.' },
+  { img: 'devil',         cap: 'Horns + mustache. Angry mode, accurately captured. 😈' },
+  { img: 'silhouette',    cap: 'Even her shadow is overthinking something.' },
+  { img: 'chill-mode',    cap: 'Glasses say "chill mode". She overthinks one text for 2 hours.' },
+  { img: 'bw-laugh',      cap: 'Laughing at my joke. First and last time on record.' },
+  { img: 'vibes-glasses', cap: 'Glasses literally say "vibes". She took it personally.' },
+  { img: 'shop',          cap: 'Bargaining face: ON. Saving money for chatpate.' },
+  { img: 'temple',        cap: 'Prayed for peace. Then: "aaj ni k vayo tha xa…" 🗣️' },
+  { img: 'lake1',         cap: 'I took the selfie. She took over the frame.' },
+  { img: 'lake2',         cap: 'Staring at the lake like it owes her chatpate.' },
+  { img: 'lake3',         cap: 'Peace sign in the back. Main character anyway.' },
   { img: 'sky-peace',     cap: 'Pink sweater, peace sign, full heroine walk.' },
-  { img: 'sky-thumbs',    cap: 'Vogue shoot jasto pose. Budget: Rs 0.' },
-  { img: 'grass-red',     cap: 'Rato dress + "arko euta photo na" energy.' },
-  { img: 'grass-shades',  cap: 'Sano chashma. Thulo confidence.' },
-  { img: 'saree-sky',     cap: 'Saree + tika = sanskari mode. 5 minute matra tikyo.' },
-  { img: 'facetime',      cap: 'Yo smile ko matlab: "suna na, k bhayo thaha chha?" aaudai chha.' },
-  { img: 'garden1',       cap: 'Random bagaicha ma magazine cover pose. Iconic.' },
-  { img: 'sunflowers',    cap: 'Suryamukhi le try gare. Jityau chai timi nai.' },
-  { img: 'garden2',       cap: 'Euta photo ko lagi sidha ubhiyau. Durlabh footage.' },
-  { img: 'old-her',       cap: '27 ma timi yesto dekhinchhau re. Tayar basa. 👵' },
-  { vid: 'old-us',        cap: 'Hami 80 barsa ma. Timi tyo bela pani: "photo ramro aaena, pheri khicha" 😭' },
-  { img: 'anime',         cap: 'Cartoon version ma pani haaso rokinna.' },
-  { img: 'pine',          cap: 'Bahira shanta. Bhitra: aba kaha khaja khane plan.' }
+  { img: 'sky-thumbs',    cap: 'Squatting like it\'s a Vogue shoot. Budget: Rs 0.' },
+  { img: 'grass-red',     cap: 'Red dress + "arko euta photo khicha na" energy.' },
+  { img: 'grass-shades',  cap: 'Tiny sunglasses. Huge confidence.' },
+  { img: 'saree-sky',     cap: 'Saree + tika = calm mode. Lasted 5 minutes.' },
+  { img: 'facetime',      cap: 'This smile means "aaj ni k vayo tha xa…" is coming. ☕' },
+  { img: 'garden1',       cap: 'Magazine-cover pose in a random garden. Iconic.' },
+  { img: 'sunflowers',    cap: 'The sunflowers tried. She still won.' },
+  { img: 'garden2',       cap: 'Standing still for one photo. Rare footage.' },
+  { img: 'old-her',       cap: 'Sneak peek of her at 27. Brace yourselves. 👵' },
+  { vid: 'old-us',        cap: 'Us at 80. She\'ll still say "photo ramro aaena". 😭' },
+  { img: 'anime',         cap: 'Even the cartoon version won\'t stop smiling.' },
+  { img: 'pine',          cap: 'Calm outside. Planning the next laphing stop inside.' }
 ];
 
-/* 27 questions: m = mood (f funny, c cute, r romantic). Every answer is right. */
+/* 27 simple questions about her. Every answer is fine. */
 const quiz = [
-  { m: 'f', q: '"Ma thik chhu" bhanne, tara thik nabhaeko ko?', a: ['Ma 🙄', 'Ma nai', 'Ma, tara cute'], r: 'Sahi. Sabai answer timi nai.' },
-  { m: 'f', q: 'Euta selfie ko lagi kati retake?', a: ['1', '5', '27 bhanda badhi'], r: 'Jhut. Sabailai thaha chha 27.' },
-  { m: 'f', q: 'Timro sabai bhanda toxic trait?', a: ['Dherai cute', 'Dherai drama', 'Duitai 💅'], r: '"Duitai" accept gariyo. 👀' },
-  { m: 'f', q: 'Bhok lageko Niru…', a: ['Cute', 'Khatarnak', 'Pura villain'], r: 'Pahila khuwau. Kura pachhi. 🍜' },
-  { m: 'f', q: '"5 minute ma aaipugchhu" ko matlab…', a: ['5 minute', '30 minute', 'Arko hapta bhetaula'], r: '2019 dekhi parkhirako chhu. 😭' },
-  { m: 'f', q: 'Har jhagada ma ko jitchha?', a: ['Ma', 'Ma nai ho ni', 'Compare nai hudaina'], r: 'Sahi. Maile kahile ko haar manisake.' },
-  { m: 'f', q: 'Momo ki ma?', a: ['Momo 🥟', 'Timi (momo pachhi)'], r: 'Imaandar. Dukhyo. Respect.' },
-  { m: 'f', q: 'Risayeko Niru kasto hunchha?', a: ['Chup', 'Angry Bird 🐦', 'Duitai ekai choti'], r: 'Chup wala chai jhan dar lagdo.' },
-  { m: 'f', q: 'Timro gallery ma dherai k chha?', a: ['Selfie', 'Jhan dherai selfie', 'Drama ko screenshot'], r: 'Storage full. Content iconic. 📸' },
-  { m: 'f', q: 'Birthday treat ko paisa kasle tirne?', a: ['Maile', 'Timile ni 😌'], r: 'Huncha. Birthday ko niyam. 💸' },
-  { m: 'c', q: 'Sabai bhanda cute haaso kasko?', a: ['Mero', 'Mero 🙈', 'Pakka mero'], r: 'Sarbasammat. Case closed.' },
-  { m: 'c', q: '6 barsa ko timi vs 27 barsa ko timi?', a: ['Uhi smile', 'Uhi drama', 'Sabai uhi'], r: 'Upgrade bhayo, change bhayena. 💗' },
-  { m: 'c', q: 'Har barsa jhan cute ko hunchha?', a: ['Ma', 'Pheri ma', 'Ajhai ma'], r: 'Science le pani explain garna sakdaina.' },
-  { m: 'c', q: 'Aafno nickname chhana:', a: ['Drama Queen 👑', 'Musi 🐭', 'Angry Bird 🐦'], r: 'Teentai. Sadhai timrai.' },
-  { m: 'c', q: 'Timro superpower?', a: ['Arulai hasaune', 'Overthinking', 'Jaba pani drama'], r: 'Dherai jaso pahilo wala. Shh.' },
-  { m: 'c', q: 'Ko dherai ramri: timi ki sunset?', a: ['Ma', 'Sunset', 'Ma 🌅'], r: 'Sunset le pahile nai haar manyo.' },
-  { m: 'c', q: 'Sansar ko sabai bhanda ramro kura?', a: ['Sutne', 'Khane', 'Malai jiskaune'], r: 'Teentai. Tei kram ma. 😌' },
-  { m: 'c', q: 'Timilai sabai bhanda khusi k le banauchha?', a: ['Khana', 'Shopping', 'Ma 🙈'], r: 'Khana pahila? Rude. Tara thikai chha. 😤' },
-  { m: 'r', q: '"Suna na k bhayo…" pahila kaslai bhanchhau?', a: ['Timilai', 'Timilai nai ta'], r: 'Ma sadhai phone uthaunchhu. 📞' },
-  { m: 'r', q: 'Ko kasko lagi lucky?', a: ['Ma lucky', 'Timi lucky', 'Duitai 💞'], r: 'Ma. Pakka ma.' },
-  { m: 'r', q: 'Timro barema dherai sochne ko?', a: ['Timi', 'Timi nai ta'], r: 'Dosi hu. Har din.' },
-  { m: 'r', q: 'Sansar ko sabai bhanda man parne thau?', a: ['Pahad', 'Taal', 'Timro chheu ma'], r: 'Mero pani tei answer. 🏔️💗' },
-  { m: 'r', q: 'Hamro lagi euta shabda?', a: ['Chaos', 'Ghar', 'Duitai'], r: 'Chaotic ghar. Perfect.' },
-  { m: 'r', q: 'Ma timilai kati samma jiskaunchhu?', a: ['1 barsa', '10 barsa', 'Sadhai'], r: 'Sadhai. Refund chhaina.' },
-  { m: 'r', q: 'Mero favourite manchhe ko?', a: ['Ma?', 'Ma!', 'Pakka ma'], r: 'Timi nai. Sadhai timi.' },
-  { m: 'r', q: 'Aaja hasne ta?', a: ['Ho', 'Hasisake 😊'], r: 'Yo sabai tei ko lagi ho. 💗' },
-  { m: 'r', q: '27 aun barsa sangai jaana tayar?', a: ['Ho 💗', 'Ho ho ho'], r: 'Lau ta, jaam. 🎂' }
+  { q: 'Your all-time favourite food?', a: ['Laphing', 'Keema noodles', 'Chatpate 🌶️', 'Pani puri'], r: 'Chatpate. Always chatpate. 🌶️' },
+  { q: 'How spicy should chatpate be?', a: ['Normal', 'Extra spicy', 'Until I cry 😭'], r: 'Spicy enough to cry. Classic you.' },
+  { q: 'Pani puri or laphing?', a: ['Pani puri', 'Laphing', 'Both, please'], r: 'Both. Obviously.' },
+  { q: 'Keema noodles: lunch or dinner?', a: ['Lunch', 'Dinner', 'Anytime'], r: 'Anytime is noodle time. 🍜' },
+  { q: 'What do you say first when you call me?', a: ['Hello', '"Aaj ni k vayo tha xa…"', 'Straight to gossip'], r: '"Aaj ni k vayo tha xa…" My favourite line. 📞' },
+  { q: 'Your favourite hobby?', a: ['Gossip 🗣️', 'Gossip', 'More gossip'], r: 'The tea is always hot with you. ☕' },
+  { q: 'How long is one gossip call?', a: ['10 minutes', '1 hour', 'Until the battery dies'], r: 'Battery: 1%. Gossip: 100%.' },
+  { q: 'What happens when you get angry?', a: ['I go silent', 'I shout', 'Both'], r: 'And 5 minutes later: "sorry na" 🥺' },
+  { q: 'How long do you stay angry?', a: ['5 minutes', '1 hour', 'Until food arrives'], r: 'Chatpate fixes everything. 🌶️' },
+  { q: 'How many times do you overthink a day?', a: ['Once', '10 times', 'Overthinking this question'], r: 'Exactly what I expected. 😅' },
+  { q: 'Replying to one text takes you…', a: ['1 minute', '30 minutes', '2 hours + asking a friend'], r: 'Relax. The reply was "ok" anyway.' },
+  { q: 'How many mood swings today?', a: ['1', '5', 'Still counting…'], r: 'Every mood is still my favourite. 💗' },
+  { q: 'Happy → angry → crying → laughing takes…', a: ['1 day', '1 hour', '5 minutes'], r: '5 minutes. Record holder. 🏆' },
+  { q: 'What do you do when you\'re sad?', a: ['Cry', 'Call me', 'Cry while calling me'], r: 'Call anytime. I\'ll always pick up.' },
+  { q: 'Do you cry during movies?', a: ['Never', 'Sometimes', 'Every single time'], r: 'Tissues ready. Always. 🤧' },
+  { q: 'Are you childish?', a: ['Me? No', 'A little', 'Proudly yes'], r: 'Childish in the cutest way. 🧸' },
+  { q: 'Sometimes you are…', a: ['Boring', 'Irritating', 'Both, but cute'], r: 'Boring + irritating + cute = you. 💗' },
+  { q: 'Best way to make you smile?', a: ['Chatpate', 'Gossip', 'Both together'], r: 'Chatpate + gossip date, coming up. 😌' },
+  { q: 'Your favourite snack time?', a: ['Morning', 'Evening', 'Always'], r: 'Snack time is always. Noted.' },
+  { q: 'After a fight with me, you…', a: ['Ignore me', 'Call after 10 mins', 'Send a reel'], r: 'And we\'re fine again in 10 minutes. 😄' },
+  { q: 'Who\'s your gossip partner?', a: ['My friends', 'You', 'Everyone'], r: 'Me. I know all the tea. ☕' },
+  { q: 'Your favourite photo line?', a: ['"Smile!"', '"Photo ramro aaena"', '"Arko euta khicha"'], r: '"Photo ramro aaena, feri khicha" 📸' },
+  { q: 'What makes your day better?', a: ['Good food', 'A long call', 'Both'], r: 'Both. Done. 💗' },
+  { q: 'Favourite place?', a: ['Mountains', 'Lakes', 'Chatpate stall'], r: 'Chatpate stall with a view. Perfect.' },
+  { q: 'Your birthday mood today?', a: ['Happy', 'Emotional', 'Hungry'], r: 'All three. Happy birthday! 🎂' },
+  { q: 'Will you smile today?', a: ['Yes', 'Already smiling 😊'], r: 'That was the whole point. 💗' },
+  { q: 'Ready for 27?', a: ['Yes 💗', 'Yes yes yes'], r: 'Let\'s go. Happy birthday, Niru! 🎂' }
+];
+
+/* game 2 cards: her moods */
+const moodCards = [
+  { e: '😡', t: 'Angry',        l: 'Angry in 1 second. "Sorry na" in 5 minutes.' },
+  { e: '😭', t: 'Crying',       l: 'Cries at movies, reels and sometimes nothing. 🤧' },
+  { e: '🤔', t: 'Overthinking', l: '2 hours to reply "ok". Overthinking champion.' },
+  { e: '🎢', t: 'Mood swing',   l: 'Happy, angry, crying, laughing. All before lunch.' },
+  { e: '🗣️', t: 'Gossip',       l: '"Aaj ni k vayo tha xa…" Tea is served. ☕' },
+  { e: '🌶️', t: 'Chatpate',     l: 'All-time favourite. No discussion.' },
+  { e: '🧸', t: 'Childish',     l: 'Childish in the cutest way.' },
+  { e: '🙄', t: 'Irritating',   l: 'Irritating sometimes. Still my favourite person. 💗' }
 ];
 
 const messages = [
   `Happy 27th birthday ${NAME} 🎂`,
-  '27 pugyau. aba official aunty 👵',
-  'class 10 dekhi ahile samma, uhi drama queen',
-  'ajhai pani mero favourite notification timi nai 📱💗',
-  'har "suna na k bhayo…" call ko lagi dhanyabad',
-  'sadhai yestai jiskaunu hai. ma kahi jaanna',
-  'aba hasa. yo order ho 😤💗'
+  '27 now. officially aunty 👵',
+  'from class 10 till now, same drama queen',
+  'thanks for every "aaj ni k vayo tha xa…" call 📞',
+  'angry, crying, overthinking… i love every mood 💗',
+  'chatpate treat is on me today 🌶️',
+  'now go smile. that\'s an order 😤💗'
 ];
 
 /* ========== helpers ========== */
@@ -417,7 +501,7 @@ function intro(){
     v: NEW_AGE - 1, duration: reduced ? 0 : 2.4, ease: 'power2.out',
     onUpdate: () => ageEl.textContent = pad(Math.round(from.v)),
     onComplete: () => {
-      $('#introLabel').textContent = `${NAME}, ${NEW_AGE - 1} ma dherai basyau, aba pugyo 😌`;
+      $('#introLabel').textContent = `${NAME}, you have been ${NEW_AGE - 1} long enough`;
       $('#holdPrompt').classList.add('show');
       canHold = true;
     }
@@ -546,7 +630,7 @@ function tickReadout(){
       done = true;
       cv.style.opacity = 0;
       cv.style.pointerEvents = 'none';
-      $('#scratchHint').textContent = 'screenshot khicha. yo legal kagaj ho 📜';
+      $('#scratchHint').textContent = 'screenshot this. it\'s legally binding 📜';
       burst();
     }
   }
@@ -636,11 +720,9 @@ function tickReadout(){
 /* ========== 5. quiz ========== */
 (() => {
   let qi = 0;
-  const moods = { f: 'ramailo 😂', c: 'cute 🥹', r: 'romantic 💗' };
   function show(){
     const q = quiz[qi];
     $('#qNum').textContent = `${qi + 1} / ${quiz.length}`;
-    $('#qMood').textContent = moods[q.m];
     $('#qBar i').style.width = (qi / quiz.length * 100) + '%';
     $('#qText').textContent = q.q;
     $('#qReply').textContent = '';
@@ -660,10 +742,9 @@ function tickReadout(){
         if (qi < quiz.length) return show();
         $('#qBar i').style.width = '100%';
         $('#qNum').textContent = '27 / 27';
-        $('#qMood').textContent = 'sakiyo 🏆';
-        $('#qText').textContent = '27 / 27. Full marks.';
+        $('#qText').textContent = '27 / 27. Perfect score.';
         $('#qOpts').innerHTML = '';
-        $('#qReply').textContent = 'timi jastai perfect. 💗';
+        $('#qReply').textContent = 'just like you. 💗';
         burst({ particleCount: 180, spread: 130 });
       };
       $('#qOpts').appendChild(b);
@@ -685,8 +766,8 @@ function tickReadout(){
     c.appendChild(s);
     out++;
     const line = $('#wishLine');
-    if (out < candles.length){ line.textContent = ['euta sakiyo…', 'arko euta, jor le phuka 😤'][out - 1]; return; }
-    line.textContent = 'wish lock bhayo 🔒 refund chhaina.';
+    if (out < candles.length){ line.textContent = ['one down…', 'one more, blow harder 😤'][out - 1]; return; }
+    line.textContent = 'wish locked in 🔒 no refunds.';
     burst({ particleCount: 200, spread: 140, origin: { y: .5 } });
     launchBalloons();
   }));
@@ -722,6 +803,181 @@ new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && !$('#chat').children.length) runChat();
 }), { threshold: .6 }).observe($('#s-chat'));
 $('#replay').onclick = runChat;
+
+/* ========== game 1: catch the chatpate ========== */
+(() => {
+  const area = $('#catchArea'), bowl = $('#bowl'), scoreEl = $('#catchScore'), timeEl = $('#catchTime'), btn = $('#catchStart'), msg = $('#catchMsg');
+  const ITEMS = [
+    { e: '🌶️', t: 'chatpate', p: 3, w: 4 },
+    { e: '🫓', t: 'pani puri', p: 1, w: 3 },
+    { e: '🍜', t: 'laphing', p: 1, w: 3 },
+    { e: '🍝', t: 'keema noodles', p: 1, w: 3 },
+    { e: '🥦', t: 'broccoli', p: -2, w: 2 },
+    { e: '📵', t: 'no gossip', p: -2, w: 2 }
+  ];
+  const pool = ITEMS.flatMap(it => Array(it.w).fill(it));
+  const GAME_SECS = 25;
+  let running = false, score = 0, left = GAME_SECS, drops = [], bowlX = .5, last = 0, acc = 0, timer;
+
+  function moveBowl(e){
+    const r = area.getBoundingClientRect();
+    bowlX = Math.min(.92, Math.max(.08, (e.clientX - r.left) / r.width));
+    bowl.style.left = bowlX * 100 + '%';
+  }
+  area.addEventListener('pointerdown', e => { if (!running) return; area.setPointerCapture(e.pointerId); moveBowl(e); });
+  area.addEventListener('pointermove', e => { if (running) moveBowl(e); });
+
+  function spawn(){
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    const d = document.createElement('div');
+    d.className = 'drop' + (it.p < 0 ? ' bad' : '');
+    d.innerHTML = `<span>${it.e}</span><small>${it.t}</small>`;
+    area.appendChild(d);
+    drops.push({ d, it, x: .08 + Math.random() * .84, y: -.12, v: .26 + Math.random() * .2 + (GAME_SECS - left) * .012 });
+  }
+  function hit(o){
+    score = Math.max(0, score + o.it.p);
+    scoreEl.textContent = score;
+    const f = document.createElement('div');
+    f.className = 'pop' + (o.it.p < 0 ? ' bad' : '');
+    f.textContent = (o.it.p > 0 ? '+' : '') + o.it.p;
+    f.style.left = o.x * 100 + '%';
+    f.style.top = o.y * area.clientHeight + 'px';
+    area.appendChild(f);
+    setTimeout(() => f.remove(), 800);
+    o.d.remove();
+    gsap.fromTo(bowl, { scale: 1.25 }, { scale: 1, duration: .3, ease: 'back.out(3)' });
+  }
+  function loop(t){
+    if (!running) return;
+    const dt = last ? Math.min(.05, (t - last) / 1000) : 0;
+    last = t;
+    acc += dt;
+    if (acc > Math.max(.32, .75 - (GAME_SECS - left) * .016)){ acc = 0; spawn(); }
+    const H = area.clientHeight;
+    drops = drops.filter(o => {
+      o.y += o.v * dt;
+      o.d.style.left = o.x * 100 + '%';
+      o.d.style.top = o.y * H + 'px';
+      if (o.y > .78 && o.y < .9 && Math.abs(o.x - bowlX) < .12){ hit(o); return false; }
+      if (o.y > 1.05){ o.d.remove(); return false; }
+      return true;
+    });
+    requestAnimationFrame(loop);
+  }
+  function start(){
+    drops.forEach(o => o.d.remove());
+    drops = []; score = 0; left = GAME_SECS; last = 0; acc = 0;
+    scoreEl.textContent = 0; timeEl.textContent = left;
+    msg.classList.remove('show');
+    btn.style.display = 'none';
+    running = true;
+    requestAnimationFrame(loop);
+    timer = setInterval(() => { timeEl.textContent = --left; if (left <= 0) end(); }, 1000);
+  }
+  function end(){
+    running = false;
+    clearInterval(timer);
+    drops.forEach(o => o.d.remove());
+    drops = [];
+    const verdict = score >= 40 ? 'Chatpate Queen 👑' : score >= 20 ? 'Pani puri pro 🫓' : 'Still hungry? 😋';
+    msg.innerHTML = `<b>${score}</b><span>${verdict}</span><small>the real chatpate treat is on me 🌶️</small>`;
+    msg.classList.add('show');
+    gsap.from(msg.children, { y: 20, opacity: 0, stagger: .1, duration: .5, ease: 'back.out(2)' });
+    btn.textContent = 'play again ↺';
+    btn.classList.add('again');
+    btn.style.display = '';
+    if (score >= 20) burst();
+  }
+  btn.onclick = start;
+})();
+
+/* ========== game 2: match the moods ========== */
+(() => {
+  const grid = $('#mGrid'), line = $('#mLine');
+  let open = [], moves = 0, found = 0, busy = false;
+  function deal(){
+    grid.innerHTML = '';
+    open = []; moves = 0; found = 0; busy = false;
+    $('#mMoves').textContent = 0;
+    line.textContent = 'tap two cards 💗';
+    const deck = [...moodCards, ...moodCards].map(c => ({ c, k: Math.random() })).sort((a, b) => a.k - b.k).map(o => o.c);
+    deck.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'mc';
+      b.innerHTML = `<div class="in"><div class="f back">💗</div><div class="f front"><span>${c.e}</span><small>${c.t}</small></div></div>`;
+      b.card = c;
+      b.onclick = () => flip(b);
+      grid.appendChild(b);
+    });
+    gsap.from(grid.children, { scale: .5, opacity: 0, rotation: () => (Math.random() - .5) * 30, stagger: .035, duration: .45, ease: 'back.out(2)' });
+  }
+  async function flip(b){
+    if (busy || b.classList.contains('open') || b.classList.contains('done')) return;
+    b.classList.add('open');
+    open.push(b);
+    if (open.length < 2) return;
+    busy = true;
+    $('#mMoves').textContent = ++moves;
+    const [x, y] = open;
+    open = [];
+    if (x.card === y.card){
+      await sleep(400);
+      x.classList.add('done'); y.classList.add('done');
+      line.textContent = `${x.card.e} ${x.card.l}`;
+      gsap.fromTo([x, y], { scale: 1.18 }, { scale: 1, duration: .45, ease: 'back.out(3)' });
+      gsap.from(line, { y: 10, opacity: 0, duration: .35 });
+      if (++found === moodCards.length){
+        await sleep(1400);
+        line.textContent = `All moods matched in ${moves} moves. Every mood is still my favourite 💗`;
+        burst({ particleCount: 160, spread: 120 });
+      }
+    } else {
+      await sleep(850);
+      x.classList.remove('open'); y.classList.remove('open');
+    }
+    busy = false;
+  }
+  $('#mAgain').onclick = deal;
+  deal();
+})();
+
+/* ========== animations: section entrances, sparkles, tap hearts ========== */
+const seen = new WeakSet();
+const entrance = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || seen.has(e.target)) return;
+  seen.add(e.target);
+  const els = e.target.querySelectorAll(':scope > .kicker, :scope > .title, :scope > .name, :scope > .hint, :scope > .hero-line, :scope > .scratch-box, :scope > .quiz-card, :scope > .cake, :scope > .phone, :scope > .game-box, :scope > #stack, :scope > .stack-ui, :scope > #wishLine');
+  gsap.from(els, { y: 40, opacity: 0, duration: .9, stagger: .09, ease: 'power3.out', clearProps: 'transform,opacity' });
+}), { threshold: .3 });
+document.querySelectorAll('section:not(#s-reveal)').forEach(sec => entrance.observe(sec));
+
+['s-hero', 's-scratch', 's-memories', 's-cake', 's-chat', 's-match'].forEach(id => {
+  const sec = document.getElementById(id);
+  for (let i = 0; i < 9; i++){
+    const sp = document.createElement('span');
+    sp.className = 'spark';
+    sp.textContent = '✦';
+    sp.style.left = Math.random() * 94 + '%';
+    sp.style.top = Math.random() * 92 + '%';
+    sp.style.fontSize = 8 + Math.random() * 14 + 'px';
+    sp.style.animationDelay = Math.random() * 2.6 + 's';
+    sec.prepend(sp);
+  }
+});
+
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.game-box, #mGrid, #scratchCanvas, #ageWrap, #stack, button')) return;
+  for (let i = 0; i < 3; i++){
+    const h = document.createElement('div');
+    h.className = 'tap-heart';
+    h.textContent = ['💗', '💖', '❤️'][i];
+    h.style.left = e.clientX - 11 + 'px';
+    h.style.top = e.clientY - 11 + 'px';
+    document.body.appendChild(h);
+    gsap.to(h, { x: (Math.random() - .5) * 80, y: -60 - Math.random() * 60, scale: .4 + Math.random() * .8, opacity: 0, duration: 1 + Math.random() * .4, ease: 'power2.out', onComplete: () => h.remove() });
+  }
+});
 
 /* soft floating hearts */
 setInterval(() => {
