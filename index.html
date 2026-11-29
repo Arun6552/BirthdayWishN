@@ -289,7 +289,7 @@ section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop
     </div>
     <div class="stack-ui">
       <button class="round" id="prevBtn" aria-label="Previous">←</button>
-      <span id="counter">1 / 31</span>
+      <span id="counter">1 / 35</span>
       <button class="round" id="nextBtn" aria-label="Next">→</button>
     </div>
     <div class="hint" style="margin-top:10px">swipe the photos</div>
@@ -385,11 +385,13 @@ const memories = [
   { img: 'laugh-closeup', cap: 'This laugh is 10x louder in real life.' },
   { img: 'selfie-night',  cap: 'Sweet smile. Mood swing loading in 3… 2… 1…' },
   { img: 'pout-wall',     cap: 'Duck face. Mood swing #47 of the day.' },
+  { img: 'blonde',        cap: 'Blonde filter. Hollywood called. She said "first, chatpate".' },
   { img: 'devil',         cap: 'Horns + mustache. Angry mode, accurately captured. 😈' },
   { img: 'silhouette',    cap: 'Even her shadow is overthinking something.' },
   { img: 'chill-mode',    cap: 'Glasses say "chill mode". She overthinks one text for 2 hours.' },
   { img: 'bw-laugh',      cap: 'Laughing at my joke. First and last time on record.' },
   { img: 'vibes-glasses', cap: 'Glasses literally say "vibes". She took it personally.' },
+  { img: 'plant',         cap: 'Proud plant mom. The plant already looks nervous. 🌱' },
   { img: 'shop',          cap: 'Bargaining face: ON. Saving money for chatpate.' },
   { img: 'temple',        cap: 'Prayed for peace. Then: "aaj ni k vayo tha xa…" 🗣️' },
   { img: 'lake1',         cap: 'I took the selfie. She took over the frame.' },
@@ -401,42 +403,44 @@ const memories = [
   { img: 'grass-shades',  cap: 'Tiny sunglasses. Huge confidence.' },
   { img: 'saree-sky',     cap: 'Saree + tika = calm mode. Lasted 5 minutes.' },
   { img: 'facetime',      cap: 'This smile means "aaj ni k vayo tha xa…" is coming. ☕' },
+  { img: 'scarf',         cap: 'Leopard print scarf. Matches her energy when she\'s hungry. 🐆' },
   { img: 'garden1',       cap: 'Magazine-cover pose in a random garden. Iconic.' },
   { img: 'sunflowers',    cap: 'The sunflowers tried. She still won.' },
   { img: 'garden2',       cap: 'Standing still for one photo. Rare footage.' },
   { img: 'old-her',       cap: 'Sneak peek of her at 27. Brace yourselves. 👵' },
+  { vid: 'scolding',      cap: 'Live footage of me getting scolded. Again. 😅' },
   { vid: 'old-us',        cap: 'Us at 80. She\'ll still say "photo ramro aaena". 😭' },
   { img: 'anime',         cap: 'Even the cartoon version won\'t stop smiling.' },
   { img: 'pine',          cap: 'Calm outside. Planning the next laphing stop inside.' }
 ];
 
-/* 27 simple questions about her. Every answer is fine. */
+/* 27 questions for her 27th. Every answer is fine. */
 const quiz = [
   { q: 'Your all-time favourite food?', a: ['Laphing', 'Keema noodles', 'Chatpate 🌶️', 'Pani puri'], r: 'Chatpate. Always chatpate. 🌶️' },
-  { q: 'How spicy should chatpate be?', a: ['Normal', 'Extra spicy', 'Until I cry 😭'], r: 'Spicy enough to cry. Classic you.' },
-  { q: 'Pani puri or laphing?', a: ['Pani puri', 'Laphing', 'Both, please'], r: 'Both. Obviously.' },
-  { q: 'Keema noodles: lunch or dinner?', a: ['Lunch', 'Dinner', 'Anytime'], r: 'Anytime is noodle time. 🍜' },
-  { q: 'What do you say first when you call me?', a: ['Hello', '"Aaj ni k vayo tha xa…"', 'Straight to gossip'], r: '"Aaj ni k vayo tha xa…" My favourite line. 📞' },
-  { q: 'Your favourite hobby?', a: ['Gossip 🗣️', 'Gossip', 'More gossip'], r: 'The tea is always hot with you. ☕' },
-  { q: 'How long is one gossip call?', a: ['10 minutes', '1 hour', 'Until the battery dies'], r: 'Battery: 1%. Gossip: 100%.' },
-  { q: 'What happens when you get angry?', a: ['I go silent', 'I shout', 'Both'], r: 'And 5 minutes later: "sorry na" 🥺' },
-  { q: 'How long do you stay angry?', a: ['5 minutes', '1 hour', 'Until food arrives'], r: 'Chatpate fixes everything. 🌶️' },
-  { q: 'How many times do you overthink a day?', a: ['Once', '10 times', 'Overthinking this question'], r: 'Exactly what I expected. 😅' },
-  { q: 'Replying to one text takes you…', a: ['1 minute', '30 minutes', '2 hours + asking a friend'], r: 'Relax. The reply was "ok" anyway.' },
-  { q: 'How many mood swings today?', a: ['1', '5', 'Still counting…'], r: 'Every mood is still my favourite. 💗' },
-  { q: 'Happy → angry → crying → laughing takes…', a: ['1 day', '1 hour', '5 minutes'], r: '5 minutes. Record holder. 🏆' },
-  { q: 'What do you do when you\'re sad?', a: ['Cry', 'Call me', 'Cry while calling me'], r: 'Call anytime. I\'ll always pick up.' },
-  { q: 'Do you cry during movies?', a: ['Never', 'Sometimes', 'Every single time'], r: 'Tissues ready. Always. 🤧' },
-  { q: 'Are you childish?', a: ['Me? No', 'A little', 'Proudly yes'], r: 'Childish in the cutest way. 🧸' },
-  { q: 'Sometimes you are…', a: ['Boring', 'Irritating', 'Both, but cute'], r: 'Boring + irritating + cute = you. 💗' },
-  { q: 'Best way to make you smile?', a: ['Chatpate', 'Gossip', 'Both together'], r: 'Chatpate + gossip date, coming up. 😌' },
-  { q: 'Your favourite snack time?', a: ['Morning', 'Evening', 'Always'], r: 'Snack time is always. Noted.' },
-  { q: 'After a fight with me, you…', a: ['Ignore me', 'Call after 10 mins', 'Send a reel'], r: 'And we\'re fine again in 10 minutes. 😄' },
-  { q: 'Who\'s your gossip partner?', a: ['My friends', 'You', 'Everyone'], r: 'Me. I know all the tea. ☕' },
-  { q: 'Your favourite photo line?', a: ['"Smile!"', '"Photo ramro aaena"', '"Arko euta khicha"'], r: '"Photo ramro aaena, feri khicha" 📸' },
-  { q: 'What makes your day better?', a: ['Good food', 'A long call', 'Both'], r: 'Both. Done. 💗' },
-  { q: 'Favourite place?', a: ['Mountains', 'Lakes', 'Chatpate stall'], r: 'Chatpate stall with a view. Perfect.' },
-  { q: 'Your birthday mood today?', a: ['Happy', 'Emotional', 'Hungry'], r: 'All three. Happy birthday! 🎂' },
+  { q: 'How do you start every call?', a: ['Hello', '"Aaj ni k vayo tha xa…"', 'Straight to the news'], r: '"Aaj ni k vayo tha xa…" My favourite line. 📞' },
+  { q: 'Pani puri or laphing?', a: ['Pani puri', 'Laphing', 'Both, obviously'], r: 'Both. Correct answer.' },
+  { q: 'How spicy should chatpate be?', a: ['Normal', 'Extra spicy', 'Until my eyes water'], r: 'Extra extra. Noted. 🌶️' },
+  { q: 'Keema noodles at 11 pm?', a: ['Yes', 'Obviously yes'], r: 'There was never a "no". 🍝' },
+  { q: 'If you could eat only one thing forever?', a: ['Chatpate', 'Pani puri', 'Laphing'], r: 'Chatpate forever. Final answer.' },
+  { q: 'Chatpate stall and I call at the same time. You pick…', a: ['Chatpate', 'You', 'Put you on speaker at the stall'], r: 'Smart. Very smart. 😄' },
+  { q: 'Pick a superpower:', a: ['Teleport', 'Read minds', 'Unlimited chatpate'], r: 'Unlimited chatpate, obviously.' },
+  { q: 'If your life was a movie, it would be…', a: ['Romance', 'Comedy', 'A full drama series'], r: 'A 27-season series. Every season a hit. 🎬' },
+  { q: 'Name for your future pet?', a: ['Momo', 'Chatpate', 'Laphing'], r: 'A dog called Chatpate. Iconic. 🐶' },
+  { q: 'Your most used emoji?', a: ['😂', '😭', '🙄'], r: 'All three. In every single message.' },
+  { q: 'Tea or coffee?', a: ['Tea', 'Coffee', 'Whatever comes with news'], r: 'Tea. There\'s always tea with you. ☕' },
+  { q: 'Who takes better photos?', a: ['You', 'Me', 'Nobody, retake'], r: '"Photo ramro aaena, feri khicha" 📸' },
+  { q: 'Your ideal Saturday?', a: ['Sleep till noon', 'A long call', 'Street food date'], r: 'All three, in that order. 😌' },
+  { q: 'On a trip, you are…', a: ['The planner', 'The photographer', 'The snack carrier'], r: 'The one asking "aba kaha khane?" 🍜' },
+  { q: 'Your dream holiday?', a: ['Mountains', 'Beach', 'A street food tour'], r: 'Street food tour. I\'ll carry the wallet. 💸' },
+  { q: 'Who replies faster?', a: ['You', 'Me', 'Depends on the news'], r: 'Fast for news. Slow for me. 😤' },
+  { q: 'Who wins every argument?', a: ['Me', 'Me, obviously', 'Not even close'], r: 'Correct. I gave up years ago.' },
+  { q: 'Our best day out?', a: ['The lake', 'The hills', 'Every day with you'], r: 'Every day. But the lake was special. 🌊' },
+  { q: 'My favourite thing about you?', a: ['Your smile', 'Your laugh', 'Everything'], r: 'Everything. But the laugh wins. 💗' },
+  { q: 'Who fell first?', a: ['Me', 'You', 'Both at once'], r: 'Me. Obviously me.' },
+  { q: 'What do I think about the most?', a: ['Food', 'Work', 'You'], r: 'You. Then food. 😌' },
+  { q: 'Our song should be…', a: ['Something romantic', 'Something funny', 'Our voice notes'], r: 'Our voice notes. Top of the charts. 🎶' },
+  { q: 'Best gift for you?', a: ['Flowers', 'Chatpate', 'Time together'], r: 'Time together + chatpate it is. 🌶️💗' },
+  { q: 'How many more years together?', a: ['10', '50', 'Forever'], r: 'Forever. No refunds.' },
   { q: 'Will you smile today?', a: ['Yes', 'Already smiling 😊'], r: 'That was the whole point. 💗' },
   { q: 'Ready for 27?', a: ['Yes 💗', 'Yes yes yes'], r: 'Let\'s go. Happy birthday, Niru! 🎂' }
 ];
