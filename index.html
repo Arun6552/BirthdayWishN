@@ -1,522 +1,743 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Happy Birdaythay</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Happy Birthday Niru</title>
+<meta name="description" content="A tiny birthday surprise for Niru">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,800&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --primary:#ff7eb3;
-  --accent:#7afcff;
-  --muted:#666;
-  --card-bg: rgba(255,255,255,0.95);
+  --blush:#fff1f5;
+  --petal:#ffd9e4;
+  --pink:#ff5c8a;
+  --rose:#e11d48;
+  --red:#c0123f;
+  --wine:#7d1131;
+  --gold:#e0a84a;
+  --muted:#a4566f;
+  --card:#ffffff;
+  --display:'Playfair Display',Georgia,serif;
+  --script:'Great Vibes',cursive;
+  --hand:'Dancing Script',cursive;
+  --body:'Poppins',system-ui,sans-serif;
 }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--blush);color:var(--wine);font-family:var(--body);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;user-select:none;-webkit-user-drag:none}
 
-/* Reset */
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+/* ---------- scroll shell ---------- */
+#scroller{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:none;position:relative;z-index:1}
+#scroller.locked{overflow:hidden}
+section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.title{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(2.4rem,11vw,4.2rem);line-height:1;text-align:center;color:var(--wine)}
+.title.sm{font-size:clamp(2rem,9vw,3rem);margin-top:4px}
+.name{font-family:var(--script);font-size:clamp(4.2rem,20vw,8rem);line-height:.9;color:var(--rose)}
+.hint{font-size:14px;color:var(--muted);text-align:center}
+.scroll-cue{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;animation:bob 1.6s ease-in-out infinite;opacity:0;transition:opacity .6s}
+.scroll-cue.show{opacity:1}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
 
-/* Body */
-body{
-  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  background: linear-gradient(45deg,#ff9a9e 0%, #fad0c4 100%);
-  color:#222;
-  overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-}
+/* floating hearts behind everything */
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.fh{position:absolute;bottom:-40px;opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 
-/* Floating hearts/particles */
-.bg-hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.heart{position:absolute;font-size:20px;animation:floatUp linear infinite;opacity:0.9}
-@keyframes floatUp{0%{transform:translateY(110vh) scale(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-10vh) scale(1.1);opacity:0}}
+/* ---------- lock screen (before her birthday) ---------- */
+#lock{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#ff8fb0,#e11d48);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#lock.show{display:flex}
+#lock .kicker{color:#fff}
+#lockTime{font-family:var(--display);font-weight:900;font-size:clamp(3rem,15vw,5.5rem);font-variant-numeric:tabular-nums}
+#lock .hint{color:rgba(255,255,255,.85)}
+#peek{margin-top:30px;font-size:12px;color:rgba(255,255,255,.6);text-decoration:underline}
 
-/* Scroll container (scrapbook) */
-.snap-container{
-  position:relative; z-index:2;
-  height:100vh; width:100vw;
-  overflow-y:auto; scroll-snap-type:y mandatory;
-  scroll-behavior:smooth;
-}
+/* ---------- 1. age reveal ---------- */
+#s-reveal{background:radial-gradient(120% 90% at 50% 30%,#ff7da1 0%,#e11d48 55%,#9e0f37 100%);color:#fff;gap:6px}
+#revealBg{position:absolute;inset:0;opacity:0;pointer-events:none}
+#revealBg img{width:100%;height:100%;object-fit:cover}
+#revealBg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(158,15,55,.72),rgba(225,29,72,.55) 50%,rgba(158,15,55,.8))}
+#hbd{position:relative;z-index:2;text-align:center;opacity:0}
+#hbd .kicker{color:#ffe1a8}
+#hbd .title{color:#fff;font-size:clamp(2.2rem,10vw,3.6rem)}
+#hbd .name{color:#fff;text-shadow:0 4px 24px rgba(125,17,49,.45)}
+#ageWrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;touch-action:none}
+#age{font-family:var(--display);font-weight:900;font-size:clamp(6rem,min(40vw,30dvh),14rem);line-height:1;font-variant-numeric:tabular-nums;
+  color:#fff;opacity:.35;transition:opacity .3s,text-shadow .3s;user-select:none;-webkit-user-select:none}
+#age.hot{opacity:1;text-shadow:0 0 40px rgba(255,214,120,.8)}
+#age.done{opacity:1;text-shadow:0 6px 40px rgba(125,17,49,.5)}
+#holdPrompt{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#ffe1a8;
+  font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .5s}
+#holdPrompt.show{opacity:1}
+#holdRing{width:48px;height:48px;transform:rotate(-90deg)}
+#holdRing circle{fill:none;stroke-width:3}
+#introLabel{position:absolute;bottom:12vh;left:16px;right:16px;text-align:center;font-family:var(--hand);font-size:1.5rem;color:rgba(255,255,255,.9);z-index:2}
+#readout{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));right:16px;z-index:2;font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#embers{position:fixed;inset:0;pointer-events:none;z-index:50}
+.ember{position:absolute;border-radius:50%;pointer-events:none}
+.balloon{position:fixed;bottom:-140px;z-index:49;pointer-events:none;width:56px;height:70px;border-radius:50% 50% 48% 48%;opacity:.95}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:60px;background:rgba(125,17,49,.35)}
 
-/* Each full-screen section */
-section{
-  min-height:100vh; width:100%;
-  display:flex; align-items:center; justify-content:center;
-  scroll-snap-align:start; padding:28px; position:relative;
-}
+/* ---------- 2. hero ---------- */
+#s-hero{background:radial-gradient(120% 80% at 50% 0%,#ffc2d4 0%,var(--blush) 65%)}
+.hero-photo{width:min(68vw,300px);aspect-ratio:3/4;border-radius:200px 200px 24px 24px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 50px rgba(192,18,63,.25);margin:16px 0 14px}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+#s-hero .name{margin-top:-4px}
+.hero-line{font-family:var(--hand);font-size:clamp(1.5rem,6.5vw,2rem);color:var(--wine);text-align:center;max-width:320px;line-height:1.15;margin-top:6px}
 
-/* ---------- Landing (first) ---------- */
-/* use 28.jpg as background with linear gradient overlay */
-.intro-slide{
-  background:
-    linear-gradient(180deg, rgba(255,126,179,0.25), rgba(124,255,255,0.08)),
-    url('28.jpg') center / cover no-repeat;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center;
-  color:white;
-}
-.intro-title{
-  font-family:'Dancing Script',cursive;
-  font-size:4.5rem; text-shadow: 3px 3px 0 rgba(0,0,0,0.25);
-  margin-bottom:8px;
-}
-.intro-sub{font-size:1.15rem; opacity:0.95; margin-bottom:18px}
+/* ---------- 3. scratch ---------- */
+#s-scratch{background:linear-gradient(180deg,var(--blush),#ffd0dd)}
+.scratch-box{position:relative;width:min(76vw,310px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;margin:18px 0 14px;background:var(--petal);border:6px solid #fff;box-shadow:0 20px 44px rgba(192,18,63,.22)}
+.scratch-box img{width:100%;height:100%;object-fit:cover}
+.scratch-box .reveal-text{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(158,15,55,.85));color:#fff;
+  font-family:var(--hand);font-weight:700;font-size:1.7rem;line-height:1.1;text-align:center}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
 
-/* start button */
-.start-btn{
-  appearance:none;border:0;padding:14px 34px;border-radius:999px;
-  background:linear-gradient(90deg,#fff,#fffefc); color:var(--primary);
-  font-weight:800; cursor:pointer; box-shadow:0 16px 40px rgba(0,0,0,0.12);
-  transition:transform .22s ease, box-shadow .22s ease;
-}
-.start-btn:hover{transform:translateY(-6px)}
+/* ---------- 4. memories (swipe stack) ---------- */
+#s-memories{background:radial-gradient(100% 70% at 50% 100%,#ffb3c8 0%,#ffe4ec 70%);justify-content:flex-start;padding-top:max(34px,5vh)}
+#stack{position:relative;width:min(80vw,330px);height:min(60dvh,470px);margin-top:18px}
+.polaroid{position:absolute;inset:0;background:#fff;color:var(--wine);border-radius:6px;padding:12px 12px 0;box-shadow:0 16px 36px rgba(192,18,63,.25);
+  display:flex;flex-direction:column;touch-action:pan-y;will-change:transform;cursor:grab}
+.polaroid .ph{flex:1;min-height:0;background:var(--petal);overflow:hidden;border-radius:2px}
+.polaroid .ph img,.polaroid .ph video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.polaroid .cap{font-family:var(--hand);font-weight:700;font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.1;padding:10px 6px 14px;text-align:center;min-height:78px;display:flex;align-items:center;justify-content:center}
+.polaroid .tape{position:absolute;top:-10px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,145,175,.55)}
+.stack-ui{display:flex;align-items:center;gap:22px;margin-top:20px}
+.round{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--rose);box-shadow:0 6px 16px rgba(192,18,63,.18);font-size:20px;font-weight:600;display:grid;place-items:center}
+#counter{font-size:14px;font-weight:500;color:var(--muted);min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+#stackDone{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+#stackDone.show{display:flex}
 
-/* ---------- Letter Slide ---------- */
-.letter-slide { display:flex; align-items:center; justify-content:center; }
-.letter-card{
-  width:100%; max-width:920px; background:rgba(255,255,255,0.95);
-  border-radius:14px; padding:34px; box-shadow:0 30px 80px rgba(0,0,0,0.18);
-  position:relative;
-}
-.letter-heading{font-family:'Dancing Script';font-size:2.8rem;color:#ff4f8b;margin-bottom:6px}
-.letter-text{margin-top:12px;font-size:1.03rem;line-height:1.75;color:#222}
+/* ---------- 5. quiz ---------- */
+#s-quiz{background:linear-gradient(170deg,#ff6f96 0%,#e11d48 60%,#b0123f 100%)}
+#s-quiz .kicker{color:#ffe1a8}
+#s-quiz .title{color:#fff}
+.quiz-card{width:min(90vw,390px);background:var(--card);border-radius:24px;padding:22px 18px;margin-top:18px;min-height:300px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 50px rgba(110,10,40,.35)}
+#qText{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,6vw,1.7rem);line-height:1.2;text-align:center;margin-bottom:18px;color:var(--wine)}
+#qOpts{display:flex;flex-direction:column;gap:10px}
+#qOpts button{padding:13px;border-radius:14px;background:var(--blush);border:1.5px solid #ffc2d4;color:var(--wine);font-size:16px;font-weight:500;transition:transform .15s,background .2s}
+#qOpts button:active{transform:scale(.97)}
+#qOpts button.picked{background:var(--rose);border-color:var(--rose);color:#fff}
+#qReply{font-family:var(--hand);font-weight:700;font-size:1.7rem;color:var(--rose);text-align:center;min-height:2.2em;margin-top:12px;line-height:1.05}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#qMood{color:var(--rose)}
+#qBar{height:5px;border-radius:3px;background:var(--petal);margin-bottom:18px;overflow:hidden}
+#qBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .4s}
 
-/* subtle emoji/particle inside letter (decor) */
-.letter-note{margin-top:14px;color:var(--muted);font-size:.95rem}
+/* ---------- 6. cake ---------- */
+#s-cake{background:radial-gradient(90% 60% at 50% 70%,#ffd0dc 0%,var(--blush) 75%)}
+.cake{position:relative;width:220px;height:200px;margin:40px 0 18px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+.tier.t1{bottom:0;width:220px;height:82px;background:linear-gradient(#ff7a9c,#e11d48)}
+.tier.t2{bottom:74px;width:160px;height:66px;background:linear-gradient(#ffd3df,#ffa8c0)}
+.drip{position:absolute;top:0;left:0;right:0;height:18px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 10px 18px,transparent 9px,#fff 10px) 0 0/20px 26px repeat-x}
+.plate{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:270px;height:16px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(192,18,63,.2)}
+.candles{position:absolute;bottom:136px;left:50%;transform:translateX(-50%);display:flex;gap:26px}
+.candle{position:relative;width:14px;height:48px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 6px,#ff5c8a 6px 12px);cursor:pointer}
+.candle::before{content:'';position:absolute;inset:-20px -18px -4px}
+.flame{position:absolute;bottom:100%;left:50%;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffd36b 40%,#ff8a2b 75%);box-shadow:0 0 20px 6px rgba(255,170,60,.45);animation:flick .12s infinite alternate;transform-origin:50% 100%}
+.candle.out .flame{animation:none;opacity:0;transform:scale(.2);transition:all .3s}
+.smoke{position:absolute;bottom:100%;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(160,120,130,.45);animation:puff 1.4s ease-out forwards}
+@keyframes flick{to{transform:scaleY(1.12) rotate(2deg)}}
+@keyframes puff{to{transform:translateY(-60px) scale(4);opacity:0}}
+#wishLine{font-family:var(--hand);font-weight:700;font-size:1.9rem;color:var(--rose);min-height:1.2em;text-align:center}
 
-/* ---------- Memory slides (one per page) ---------- */
-.memory-section{
-  display:flex; align-items:center; justify-content:center; flex-direction:column;
-}
+/* ---------- 7. chat finale ---------- */
+#s-chat{background:linear-gradient(160deg,#ffb3c8,#ff6f96 60%,#e11d48)}
+.phone{width:min(92vw,380px);height:min(76dvh,640px);background:#fff;border-radius:38px;padding:10px;box-shadow:0 30px 70px rgba(110,10,40,.4);display:flex;flex-direction:column}
+.screen{flex:1;min-height:0;border-radius:30px;background:#fff7f9;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:10px;padding:16px 14px 12px;border-bottom:1px solid #ffdbe5;background:#fff}
+.chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.chat-head b{font-size:15px;font-weight:600;display:block}
+.chat-head span{font-size:11px;color:var(--muted)}
+#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px}
+.when{align-self:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.bubble{align-self:flex-end;max-width:80%;background:linear-gradient(135deg,#ff5c8a,#e11d48);color:#fff;padding:9px 14px;border-radius:18px 18px 4px 18px;font-size:15px;line-height:1.35}
+.composer{display:flex;align-items:center;gap:8px;padding:10px 10px 12px;background:#fff}
+#pill{flex:1;min-height:36px;border-radius:18px;border:1.5px solid #ffd0dc;padding:7px 14px;font-size:15px;color:#d19aab;white-space:nowrap;overflow:hidden}
+#pill.typingNow{color:var(--wine)}
+.send{width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:14px}
+#replay{margin-top:16px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff}
 
-/* mystery card (only number shown) */
-.memory-card{
-  width:340px;height:420px; border-radius:18px; background:var(--card-bg);
-  display:flex; align-items:center; justify-content:center; flex-direction:column;
-  box-shadow:0 22px 60px rgba(0,0,0,0.18); cursor:pointer; position:relative;
-  transition: transform .32s cubic-bezier(.2,.9,.3,1), box-shadow .25s;
-  border: 3px solid rgba(255,255,255,0.9);
-}
-.memory-card:hover{transform:translateY(-12px) rotate(-1deg);box-shadow:0 32px 80px rgba(0,0,0,0.2)}
-.memory-number{
-  position:absolute; top:-18px; right:-18px;
-  width:62px;height:62px;border-radius:50%;
-  background:var(--accent); color:var(--primary); font-weight:800; display:flex;
-  align-items:center;justify-content:center; border:4px solid #fff; box-shadow:0 8px 22px rgba(0,0,0,0.15);
-}
-.memory-label{font-family:'Dancing Script';font-size:1.4rem;color:#333;opacity:.95}
-.memory-sub{font-size:.92rem;color:var(--muted);margin-top:8px}
-
-/* small pulse dot */
-.pulse{position:absolute;left:14px;bottom:14px;width:12px;height:12px;border-radius:50%;
-      background:linear-gradient(90deg,var(--primary),var(--accent));
-      box-shadow:0 6px 18px rgba(124,255,255,0.15)}
-
-/* ---------- Modal (fullscreen image viewer) ---------- */
-#imgModal{
-  display:none; position:fixed; inset:0; z-index:6000;
-  align-items:center; justify-content:center; padding:30px;
-  background:linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.85));
-}
-#imgModal.open{display:flex; animation:modalIn .28s ease-out}
-@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.modal-wrap{max-width:1160px; width:100%; display:flex; flex-direction:column; align-items:center; gap:14px}
-.modal-image{
-  max-width:92vw; max-height:86vh; object-fit:contain; border-radius:16px;
-  background:#0b0b0b; padding:8px; box-shadow:0 28px 120px rgba(0,0,0,0.6),
-  0 8px 36px rgba(255,126,179,0.06);
-  transform: scale(.94); opacity:0; transition: transform .45s cubic-bezier(.2,.9,.3,1), opacity .45s ease-out;
-}
-.modal-image.show{transform: scale(1); opacity:1}
-.modal-caption{
-  color:#fff; font-family:'Dancing Script'; font-size:1.6rem; text-align:center;
-  background:rgba(255,255,255,0.03); padding:8px 16px; border-radius:10px;
-  max-width:92%;
-}
-.modal-close{position:absolute; top:22px; right:28px; color:#fff; font-size:36px; cursor:pointer; opacity:.95}
-
-/* ---------- Music toggle ---------- */
-.music-toggle{
-  position:fixed; top:18px; left:18px; z-index:7000; border:0;
-  background:rgba(255,255,255,0.95); padding:10px; border-radius:12px; cursor:pointer;
-  box-shadow:0 6px 20px rgba(0,0,0,0.12); font-size:18px;
-}
-
-/* ---------- Final video slide ---------- */
-.final-slide{flex-direction:column; gap:14px; text-align:center}
-.video-wrapper{width:100%; max-width:920px; background:white; padding:10px; border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,0.12)}
-
-/* responsive tweaks */
-@media (max-width:860px){
-  .memory-card{width:84vw;height:48vh}
-  .memory-number{width:50px;height:50px}
-  .intro-title{font-size:3rem}
-  .modal-caption{font-size:1.2rem}
-  .letter-card{padding:22px}
-}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
 
-<!-- Audio (muted autoplay) -->
-<audio id="bgMusic" loop muted>
-  <source src="Birthday_song_studio_reverb.mp3" type="audio/mpeg">
-  Your browser does not support audio playback.
-</audio>
-<button class="music-toggle" id="musicToggle" aria-label="Toggle music">🔇</button>
-
-<!-- Floating hearts container -->
-<div class="bg-hearts" id="bgHearts"></div>
-
-<!-- Main scrapbook scroll container -->
-<div class="snap-container" id="container">
-
-  <!-- Landing (with 28.jpg background) -->
-  <section class="intro-slide">
-    <div>
-      <div class="intro-title">Happy Birdaythay</div>
-      <div class="intro-sub">Since Class 10 to Forever — open the surprise!</div>
-      <button class="start-btn" onclick="startExperience()">✨ Open Scrapbook ✨</button>
-    </div>
-  </section>
-
-  <!-- Letter Slide (RESTORED original long message; updated not to mention 'best friend') -->
-  <section class="letter-slide">
-    <div class="letter-card">
-      <div class="letter-heading">Hi idiot 😭💗</div>
-
-      <div class="letter-text">
-        I still can’t believe you’re 25. Like… who allowed us to grow up this fast?  
-        From school benches to midnight calls to emotional breakdowns over literally nothing,  
-        you’ve been there through every chaotic version of me.
-      </div>
-
-      <div class="letter-text">
-        And honestly, I’ve seen every version of you too—  
-        the angry bird one, the dramatic one, the overthinking one, the “I’m fine but obviously not fine” one,  
-        the happy-sunshine one, and the “tell me the tea, I have popcorn ready” one. 😭🍿
-      </div>
-
-      <div class="letter-text">
-        Thank you for every<br>
-        “are you okay?”,<br>
-        “call me when you reach”,<br>
-        and “don’t stress, I’m right here.”<br>
-        You don’t even realize how soft, safe, and warm you make life feel.
-      </div>
-
-      <div class="letter-text">
-        And thank you for trusting me with every gossip story, every stupid detail, every “listen what happened!!”,  
-        every crying session, every laugh attack, every happiness, every fear, every secret you won’t even tell God.  
-        I swear I’ve become your personal diary at this point. 😂📖
-      </div>
-
-      <div class="letter-text">
-        But I love it. I love that you come to me with everything — because you know I’ll listen,  
-        handle your drama, hype you up, scold you, and still stay right beside you.
-      </div>
-
-      <div class="letter-text" style="margin-top:10px;">
-        So today isn’t just your birthday. It’s a celebration of having someone who is dramatic, chaotic, emotional, loving, annoying, and still **my favourite human on this entire planet.** 💗  
-        <strong>I got lucky enough to have a you — the chaos, the softness, the headache, and the comfort… all in one human. AND I got blessed (and cursed) with you — my favourite troublemaker with premium emotional damage. 😭🔥</strong>
-      </div>
-
-      <div class="letter-text" style="margin-top:12px;">
-        To more midnight talks, more rants, more stupid laughs, more “guess what happened now”, more random mood swings, and more “come outside, I’m here” messages.
-      </div>
-
-      <div class="letter-text" style="margin-top:12px; font-weight:700;">
-        Love,<br>your permanently attached, emotionally damaged but loyal human 💫
-      </div>
-
-      <div class="letter-note">Scroll ↓ to open each memory card.</div>
-    </div>
-  </section>
-
-  <!-- Memory slides (injected by JS) -->
-  <!-- Final slide (video) will be appended after memories by JS too -->
-  <section class="final-slide" id="final-slide" style="background: radial-gradient(circle,#f6a4c6,#ffd1e6);">
-    <h2 style="font-family:'Dancing Script';font-size:2.6rem;color:#fff;margin-bottom:6px">Video Surprise 🎁</h2>
-    <p id="timer" style="color:#fff;margin-bottom:12px">Video starts in <span id="countdown">10</span> seconds...</p>
-
-    <div class="video-wrapper">
-      <video id="surpriseVideo" controls muted style="width:100%;border-radius:12px;background:#000">
-        <source src="NIRU_BDAY_NOW.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-    </div>
-    <div style="margin-top:12px">
-      <button class="start-btn" onclick="location.reload()">↺ Replay</button>
-    </div>
-  </section>
-
+<!-- before her birthday: countdown lock -->
+<div id="lock">
+  <div class="kicker">psst… not yet 🤫</div>
+  <div id="lockTime">00:00:00</div>
+  <div class="hint">come back when the clock hits zero</div>
+  <button id="peek">sneak peek</button>
 </div>
 
-<!-- Fullscreen modal viewer -->
-<div id="imgModal" aria-hidden="true" role="dialog" aria-modal="true">
-  <div class="modal-close" id="modalClose" aria-label="Close">&times;</div>
-  <div class="modal-wrap" role="document">
-    <img id="modalImage" class="modal-image" src="" alt="Memory photo">
-    <div id="modalCaption" class="modal-caption"></div>
-  </div>
-</div>
+<div id="hearts"></div>
+<div id="embers"></div>
 
+<main id="scroller" class="locked">
+
+  <!-- 1. age reveal -->
+  <section id="s-reveal">
+    <div id="revealBg"><img src="photos/sunflowers.jpg" alt=""></div>
+    <div id="hbd">
+      <div class="kicker">it's official</div>
+      <div class="title">Happy Birthday</div>
+      <div class="name">Niru</div>
+    </div>
+    <div id="ageWrap">
+      <div id="age">0</div>
+      <div id="holdPrompt">
+        <svg id="holdRing" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="19" stroke="rgba(255,225,168,.35)"/>
+          <circle id="holdArc" cx="22" cy="22" r="19" stroke="#ffe1a8" stroke-dasharray="119.4" stroke-dashoffset="119.4" stroke-linecap="round"/>
+        </svg>
+        <span>press &amp; hold</span>
+      </div>
+    </div>
+    <div id="introLabel">counting the years…</div>
+    <div id="readout"></div>
+    <div class="scroll-cue" id="cue1">scroll ↓</div>
+  </section>
+
+  <!-- 2. hero -->
+  <section id="s-hero">
+    <div class="kicker">27 &amp; still the drama queen</div>
+    <div class="hero-photo"><img src="photos/garden2.jpg" alt="Niru"></div>
+    <div class="title sm">Happy Birthday</div>
+    <div class="name">Niru</div>
+    <div class="hero-line">older, not wiser. perfect. 💅</div>
+  </section>
+
+  <!-- 3. scratch card -->
+  <section id="s-scratch">
+    <div class="kicker">your first gift</div>
+    <div class="title sm">Scratch it 👇</div>
+    <div class="scratch-box">
+      <img src="photos/laugh-closeup.jpg" alt="Niru laughing">
+      <div class="reveal-text">1 free treat 🍫<br>paid by me. no expiry.</div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+    <div class="hint" id="scratchHint">use your finger</div>
+  </section>
+
+  <!-- 4. memories -->
+  <section id="s-memories">
+    <div class="kicker">evidence collected</div>
+    <div class="title sm">The Niru Files</div>
+    <div id="stack">
+      <div id="stackDone">
+        <div class="title sm">That's all of you 📸</div>
+        <div class="hint">case closed. you're iconic.</div>
+        <button class="round" id="again" style="width:auto;padding:0 22px;border-radius:26px;font-size:15px">again ↺</button>
+      </div>
+    </div>
+    <div class="stack-ui">
+      <button class="round" id="prevBtn" aria-label="Previous">←</button>
+      <span id="counter">1 / 31</span>
+      <button class="round" id="nextBtn" aria-label="Next">→</button>
+    </div>
+    <div class="hint" style="margin-top:10px">swipe the photos</div>
+  </section>
+
+  <!-- 5. quiz -->
+  <section id="s-quiz">
+    <div class="kicker">27 questions for 27 years</div>
+    <div class="title sm">The Niru Test</div>
+    <div class="quiz-card">
+      <div class="q-top"><span id="qNum">1 / 27</span><span id="qMood">funny</span></div>
+      <div id="qBar"><i></i></div>
+      <div id="qText"></div>
+      <div id="qOpts"></div>
+      <div id="qReply"></div>
+    </div>
+  </section>
+
+  <!-- 6. cake -->
+  <section id="s-cake">
+    <div class="kicker">make a wish</div>
+    <div class="title sm">Blow the candles</div>
+    <div class="cake">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="plate"></div>
+      <div class="tier t1"><div class="drip"></div></div>
+      <div class="tier t2"><div class="drip"></div></div>
+    </div>
+    <div id="wishLine">tap each flame 🕯️</div>
+  </section>
+
+  <!-- 7. chat -->
+  <section id="s-chat">
+    <div class="phone">
+      <div class="screen">
+        <div class="chat-head">
+          <img src="photos/kid.jpg" alt="">
+          <div><b>Niru 🎂</b><span>online · birthday mode</span></div>
+        </div>
+        <div id="chat"></div>
+        <div class="composer">
+          <div id="pill">iMessage</div>
+          <div class="send">➤</div>
+        </div>
+      </div>
+    </div>
+    <button id="replay">replay ↺</button>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 /* ========== CONFIG ========== */
+const NAME = 'Niru';
+const NEW_AGE = 27;
+const BIRTHDAY = new Date(2026, 10, 30, 0, 0, 0);   // 30 Nov 2026, midnight on her phone
 
-/* 27 memories with improved captions (based on your comments).
-   Make sure filenames match exactly (case-sensitive) with your uploads. */
 const memories = [
-  { img: "1.jpg",  text: "Tiny Niru at age 5–6 😭💗 The OG cute chaos before anyone knew the drama starter pack." },
-  { img: "2.jpg",  text: "Two little smiles — life looked perfect and we had zero responsibilities (aka full masti)." },
-  { img: "3.jpg",  text: "More funny and laugh — the ‘rockstar-ish but comedy’ era where everything became a joke." },
-  { img: "4.jpg",  text: "Our squad — messy, loud, hungry and perfectly chaotic every single time." },
-  { img: "5.jpg",  text: "Yellow kurti glow-up queen 🌼✨ and also the legend who turns Angry Bird on calls just to be dramatic." },
-  { img: "6.jpg",  text: "First video call in 2019: poor network, frozen faces, cold winters, and full-on laughter." },
-  { img: "7.JPG",  text: "Soft-filter era ✨ — looking calm on camera while plotting nonsense behind the scenes." },
-  { img: "8.jpg",  text: "Snapchat puppy filter phase 🐶💗 — we thought we were unskippably cute." },
-  { img: "9.jpg",  text: "That ‘unplanned’ selfie that actually had 27 retakes — iconic energy." },
-  { img: "10.JPG", text: "Food + lights + small drama = perfect night. Also you ate half my fries." },
-  { img: "11.JPG", text: "Bollywood heroine energy 💃 — walking like it’s your movie premiere (I’m the unpaid cameraman)." },
-  { img: "12.jpg", text: "Skincare disaster selfie but somehow still the cutest — cosmetic chaos level: expert." },
-  { img: "13.jpg", text: "Funny lakeside pose — we still argue if you were posing or trying to scare a duck." },
-  { img: "14.JPG", text: "Forest princess look 🌿 — calm exterior, chaotic brain. Very cute, very dramatic." },
-  { img: "15.jpg", text: "Worst dancer: me. Best dancer: you. This photo proves nothing except our legendary moves." },
-  { img: "16.jpg", text: "Blue sky, loud laugh — this one is just pure silly cute vibes." },
-  { img: "17.jpg", text: "That smile which ruins every serious plan — makes everyone laugh for no reason." },
-  { img: "18.jpg", text: "Peace sign but zero peace in the group chat — full on funny chaos that day." },
-  { img: "19.JPG", text: "Garden day soft smiles — pretending to be calm while taking 300 photos." },
-  { img: "20.jpg", text: "Mountain day memory ⛰️ — ‘mera photo ache se le na’ energy and lots of giggles." },
-  { img: "21.jpg", text: "Random pose, iconic energy — camera had no idea what hit it." },
-  { img: "22.jpg", text: "Matching smiles, mismatched brains — partners in petty crimes and snacks." },
-  { img: "23.JPG", text: "Unfiltered happiness 💙 — the rare moments where we behave like normal human beings." },
-  { img: "24.JPG", text: "Video call survivors — from 144p to HD, we evolved like Pokémon." },
-  { img: "25.jpg", text: "Traditional vibe — you in classic wear, looking elegant with a tiny savage smile. 💫" },
-
-  /* new 26 & 27 (traditional / extra) */
-  { img: "26.jpg",text: "One more memory — the perfect candid: goofy, warm and totally you."   },
-  { img: "27.jpg",  text: "Peak comfort photo — the ‘I feel safe, I feel home’ kind of memory."  }
+  { img: 'kid',           cap: 'Age 6. Already mastered the "I didn\'t do it" smile.' },
+  { img: 'bench',         cap: 'AutoCAD on the tee. Never opened AutoCAD. Fashion.' },
+  { img: 'mustache',      cap: 'Mustache filter era. Honestly? It suited her.' },
+  { img: 'face-mask',     cap: 'Skincare night or joining the Avengers. Unclear.' },
+  { vid: 'mouse',         cap: 'Chuhiya mode: ON. Squeak squeak. 🐭' },
+  { img: 'laugh-closeup', cap: 'This laugh is 10x louder in real life.' },
+  { img: 'selfie-night',  cap: 'Sweet smile. Roast loading in the background.' },
+  { img: 'pout-wall',     cap: 'Duck face + sun filter. Zero shame. Respect.' },
+  { img: 'devil',         cap: 'Horns + mustache. Finally, the real her. 😈' },
+  { img: 'silhouette',    cap: 'Even her shadow is being dramatic.' },
+  { img: 'chill-mode',    cap: 'Glasses say "chill mode". She has never been chill.' },
+  { img: 'bw-laugh',      cap: 'Laughing at my joke. First and last time on record.' },
+  { img: 'vibes-glasses', cap: 'Glasses literally say "vibes". She took it personally.' },
+  { img: 'shop',          cap: 'Bargaining face: ON. Shopkeeper: scared.' },
+  { img: 'temple',        cap: 'Prayed for peace. Then talked nonstop for 3 hours.' },
+  { img: 'lake1',         cap: 'I took the selfie. She took over the frame.' },
+  { img: 'lake2',         cap: 'Staring at the lake like it owes her momos.' },
+  { img: 'lake3',         cap: 'Peace sign in the back. Main character anyway.' },
+  { img: 'sky-peace',     cap: 'Pink sweater, peace sign, full heroine walk.' },
+  { img: 'sky-thumbs',    cap: 'Squatting like it\'s a Vogue shoot. Budget: ₹0.' },
+  { img: 'grass-red',     cap: 'Red dress + "one more pic na" energy.' },
+  { img: 'grass-shades',  cap: 'Tiny sunglasses. Huge confidence.' },
+  { img: 'saree-sky',     cap: 'Saree + bindi = sanskari mode. Lasted 5 mins.' },
+  { img: 'facetime',      cap: 'This smile means "listen what happened…" is coming.' },
+  { img: 'garden1',       cap: 'Magazine-cover pose in a random garden. Iconic.' },
+  { img: 'sunflowers',    cap: 'The sunflowers tried. She still won.' },
+  { img: 'garden2',       cap: 'Standing still for one photo. Rare footage.' },
+  { img: 'old-her',       cap: 'Sneak peek of her at 27. Brace yourselves. 👵' },
+  { vid: 'old-us',        cap: 'Us at 80. She\'ll still say "photo ache se le na".' },
+  { img: 'anime',         cap: 'Even the cartoon version won\'t stop smiling.' },
+  { img: 'pine',          cap: 'Calm outside. Planning the snack stop inside.' }
 ];
 
-/* references */
-const container = document.getElementById('container');
-const finalSlide = document.getElementById('final-slide');
-const modal = document.getElementById('imgModal');
-const modalImage = document.getElementById('modalImage');
-const modalCaption = document.getElementById('modalCaption');
-const modalClose = document.getElementById('modalClose');
-const bgHearts = document.getElementById('bgHearts');
-const music = document.getElementById('bgMusic');
-const musicToggle = document.getElementById('musicToggle');
-const surpriseVideo = document.getElementById('surpriseVideo');
+/* 27 questions: m = mood (f funny, c cute, r romantic). Every answer is right. */
+const quiz = [
+  { m: 'f', q: 'Who says "I\'m fine" when she is NOT fine?', a: ['Me 🙄', 'Still me', 'Me, but cuter'], r: 'Correct. Every answer was you.' },
+  { m: 'f', q: 'How many retakes for one selfie?', a: ['1', '5', '27 and counting'], r: 'Liar. We all know it\'s 27.' },
+  { m: 'f', q: 'Your biggest toxic trait?', a: ['Too cute', 'Too dramatic', 'Both 💅'], r: 'We\'ll accept "both". 👀' },
+  { m: 'f', q: 'Hungry Niru is…', a: ['Cute', 'Dangerous', 'A full villain'], r: 'Feed her first. Talk later. 🍜' },
+  { m: 'f', q: '"5 minutes me aa rahi hu" means…', a: ['5 mins', '30 mins', 'See you next week'], r: 'Still waiting since 2019. 😭' },
+  { m: 'f', q: 'Who wins every argument?', a: ['Me', 'Me, obviously', 'Not even close'], r: 'Correct. I gave up years ago.' },
+  { m: 'f', q: 'Momos or me?', a: ['Momos 🥟', 'You (after momos)'], r: 'Honest. Painful. Respect.' },
+  { m: 'f', q: 'Angry Niru sounds like…', a: ['Silence', 'Angry Bird 🐦', 'Both at once'], r: 'The silence is scarier tbh.' },
+  { m: 'f', q: 'Your gallery is mostly…', a: ['Selfies', 'More selfies', 'Screenshots of drama'], r: 'Storage full. Content iconic. 📸' },
+  { m: 'f', q: 'Who\'s paying for the birthday treat?', a: ['Me', 'Obviously you 😌'], r: 'Fine. Birthday rules. 💸' },
+  { m: 'c', q: 'Who has the cutest laugh?', a: ['Me', 'Me 🙈', 'Definitely me'], r: 'Unanimous. Case closed.' },
+  { m: 'c', q: 'You at 6 vs you at 27?', a: ['Same smile', 'Same drama', 'Same everything'], r: 'Upgraded, not changed. 💗' },
+  { m: 'c', q: 'Who gets cuter every year?', a: ['Me', 'Me again', 'Still me'], r: 'Science can\'t explain it.' },
+  { m: 'c', q: 'Pick your nickname:', a: ['Drama Queen 👑', 'Chuhiya 🐭', 'Angry Bird 🐦'], r: 'All three. Forever yours.' },
+  { m: 'c', q: 'Your superpower?', a: ['Making people smile', 'Overthinking', 'Drama on demand'], r: 'Mostly the first one. Shh.' },
+  { m: 'c', q: 'Who\'s prettier: you or the sunset?', a: ['Me', 'Sunset', 'Me 🌅'], r: 'The sunset already lost.' },
+  { m: 'c', q: 'Best thing in the world?', a: ['Sleep', 'Food', 'Annoying me'], r: 'All three. In that order. 😌' },
+  { m: 'c', q: 'What makes you happiest?', a: ['Food', 'Shopping', 'Me 🙈'], r: 'Food first? Rude. But okay. 😤' },
+  { m: 'r', q: 'Who gets the first "listen what happened…"?', a: ['You', 'Obviously you'], r: 'And I\'ll always pick up. 📞' },
+  { m: 'r', q: 'Who\'s lucky to have who?', a: ['I\'m lucky', 'You\'re lucky', 'Both 💞'], r: 'Me. Definitely me.' },
+  { m: 'r', q: 'Who thinks about you way too much?', a: ['You', 'Obviously you'], r: 'Guilty. Every single day.' },
+  { m: 'r', q: 'Favourite place in the world?', a: ['Mountains', 'Lakes', 'Next to you'], r: 'Same answer here. 🏔️💗' },
+  { m: 'r', q: 'One word for us?', a: ['Chaos', 'Home', 'Both'], r: 'Chaotic home. Perfect.' },
+  { m: 'r', q: 'How long will I annoy you?', a: ['1 year', '10 years', 'Forever'], r: 'Forever. No refunds.' },
+  { m: 'r', q: 'Who\'s my favourite person?', a: ['Me?', 'Me!', 'Obviously me'], r: 'Obviously you. Always you.' },
+  { m: 'r', q: 'Will you smile today?', a: ['Yes', 'Already smiling 😊'], r: 'That was the whole point. 💗' },
+  { m: 'r', q: 'Ready for year 27 together?', a: ['Yes 💗', 'Yes yes yes'], r: 'Then let\'s go. 🎂' }
+];
 
-/* ========== Render memory sections (one per page) ========== */
-function renderMemories(){
-  // insert each memory section just before the final slide
-  memories.forEach((m, idx) => {
-    // create section
-    const sec = document.createElement('section');
-    sec.className = 'memory-section';
-    sec.style.background = getBg(idx);
+const messages = [
+  `Happy 27th birthday ${NAME} 🎂`,
+  '27 now. officially aunty 👵',
+  'class 10 se ab tak, same drama queen',
+  'still my favourite notification 📱💗',
+  'thanks for every "listen what happened…" call',
+  'stay this annoying forever. i\'m not going anywhere',
+  'now go smile. that\'s an order 😤💗'
+];
 
-    // create card
-    const card = document.createElement('div');
-    card.className = 'memory-card';
-    card.dataset.img = m.img;
-    card.dataset.caption = m.text;
+/* ========== helpers ========== */
+const $ = s => document.querySelector(s);
+const scroller = $('#scroller');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
+const pad = n => String(n).padStart(2, '0');
+const burst = (opts = {}) => confetti({ particleCount: 90, spread: 90, origin: { y: .6 }, colors: ['#ff5c8a', '#e11d48', '#ffd36b', '#ffffff', '#ffb3c8'], ...opts });
 
-    // number bubble
-    const num = document.createElement('div');
-    num.className = 'memory-number';
-    num.innerText = idx + 1;
+/* ========== lock until her birthday ========== */
+const lock = $('#lock');
+function tickLock(){
+  const ms = BIRTHDAY - Date.now();
+  if (ms <= 0){ lock.classList.remove('show'); return false; }
+  const s = Math.floor(ms / 1000);
+  $('#lockTime').textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  return true;
+}
+let lockTimer;
+if (tickLock()){
+  lock.classList.add('show');
+  lockTimer = setInterval(() => { if (!tickLock()){ clearInterval(lockTimer); intro(); } }, 1000);
+  $('#peek').onclick = () => { clearInterval(lockTimer); lock.classList.remove('show'); intro(); };
+} else {
+  intro();
+}
 
-    // label and sub
-    const label = document.createElement('div');
-    label.className = 'memory-label';
-    label.innerText = 'Tap to Open';
+/* ========== 1. age count-up + press & hold ========== */
+const ageEl = $('#age');
+const holdArc = $('#holdArc');
+const ARC = 119.4;
+let canHold = false, revealed = false;
 
-    const sub = document.createElement('div');
-    sub.className = 'memory-sub';
-    sub.innerText = 'A tiny surprise inside';
+function intro(){
+  const from = { v: 0 };
+  gsap.to(from, {
+    v: NEW_AGE - 1, duration: reduced ? 0 : 2.4, ease: 'power2.out',
+    onUpdate: () => ageEl.textContent = pad(Math.round(from.v)),
+    onComplete: () => {
+      $('#introLabel').textContent = `${NAME}, you have been ${NEW_AGE - 1} long enough`;
+      $('#holdPrompt').classList.add('show');
+      canHold = true;
+    }
+  });
+}
 
-    // pulse dot
-    const pulse = document.createElement('div');
-    pulse.className = 'pulse';
+let holding = false, progress = 0, lastT = 0;
+function holdLoop(t){
+  if (revealed) return;
+  const dt = lastT ? (t - lastT) / 1000 : 0;
+  lastT = t;
+  progress = Math.max(0, Math.min(1, progress + (holding ? dt / 1.8 : -dt / .8)));
+  holdArc.style.strokeDashoffset = ARC * (1 - progress);
+  ageEl.classList.toggle('hot', progress > 0);
+  gsap.set(ageEl, { x: (Math.random() - .5) * 8 * progress, y: (Math.random() - .5) * 8 * progress, scale: 1 + progress * .06 });
+  if (holding && Math.random() < .25 + progress * .75){
+    const r = ageEl.getBoundingClientRect();
+    spawnEmber(r.left + Math.random() * r.width, r.top + r.height * (.3 + Math.random() * .6), progress);
+  }
+  if (progress >= 1) return doReveal();
+  if (holding || progress > 0) requestAnimationFrame(holdLoop);
+  else lastT = 0;
+}
+const ageWrap = $('#ageWrap');
+ageWrap.addEventListener('pointerdown', e => {
+  if (!canHold || revealed) return;
+  e.preventDefault();
+  holding = true;
+  lastT = 0;
+  requestAnimationFrame(holdLoop);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => ageWrap.addEventListener(ev, () => holding = false));
+ageWrap.addEventListener('contextmenu', e => e.preventDefault());
 
-    card.appendChild(num);
-    card.appendChild(label);
-    card.appendChild(sub);
-    card.appendChild(pulse);
+function spawnEmber(x, y, k){
+  const e = document.createElement('div');
+  e.className = 'ember';
+  const sz = (3 + Math.random() * 6) * (.7 + k * .6);
+  const hue = 22 + Math.random() * 32;
+  Object.assign(e.style, {
+    left: x + 'px', top: y + 'px', width: sz + 'px', height: sz + 'px',
+    background: `radial-gradient(circle,hsla(${hue + 18},100%,88%,1),hsla(${hue},100%,58%,1) 55%,transparent 80%)`,
+    boxShadow: `0 0 ${sz * 2}px hsla(${hue},100%,60%,.6)`
+  });
+  $('#embers').appendChild(e);
+  gsap.to(e, { x: (Math.random() - .5) * 50, y: -(50 + Math.random() * 100), opacity: 0, scale: .3, duration: .8 + Math.random() * .7, ease: 'power1.out', onComplete: () => e.remove() });
+}
 
-    // click opens modal
-    card.addEventListener('click', () => {
-      openMemory(card);
+function doReveal(){
+  revealed = true;
+  holding = false;
+  gsap.set(ageEl, { x: 0, y: 0 });
+  $('#holdPrompt').classList.remove('show');
+  const r = ageEl.getBoundingClientRect();
+  for (let i = 0; i < 60; i++) spawnEmber(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 1);
+  gsap.timeline()
+    .to(ageEl, { scale: 1.25, filter: 'blur(10px)', opacity: 0, duration: .35, ease: 'power2.in' })
+    .add(() => { ageEl.textContent = NEW_AGE; ageEl.classList.remove('hot'); ageEl.classList.add('done'); })
+    .to(ageEl, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: .7, ease: 'back.out(2)' })
+    .add(() => {
+      burst({ particleCount: 160, spread: 120 });
+      setTimeout(() => burst({ angle: 60, origin: { x: 0, y: .7 } }), 250);
+      setTimeout(() => burst({ angle: 120, origin: { x: 1, y: .7 } }), 450);
+      launchBalloons();
+    })
+    .to('#revealBg', { opacity: 1, duration: 2.2 }, '<')
+    .fromTo('#revealBg img', { scale: 1.2 }, { scale: 1, duration: 2.6, ease: 'power3.out' }, '<')
+    .to('#hbd', { opacity: 1, y: 0, duration: 1 }, '-=1.8')
+    .to('#introLabel', { opacity: 0, duration: .4 }, '<')
+    .add(() => {
+      $('#cue1').classList.add('show');
+      scroller.classList.remove('locked');
+      tickReadout();
+      setInterval(tickReadout, 1000);
     });
-
-    sec.appendChild(card);
-    container.insertBefore(sec, finalSlide);
-  });
 }
 
-/* backgrounds palette */
-function getBg(i){
-  const arr = [
-    "linear-gradient(to top,#fad0c4,#ffd1ff)",
-    "linear-gradient(120deg,#a18cd1,#fbc2eb)",
-    "linear-gradient(to right,#4facfe,#00f2fe)",
-    "linear-gradient(to top,#fbc2eb,#a6c1ee)",
-    "linear-gradient(120deg,#84fab0,#8fd3f4)"
-  ];
-  return arr[i % arr.length];
-}
-
-/* ========== Modal open/close with premium sizing ========== */
-let audioCtx;
-function playClick(){
-  try{
-    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = 'sine'; o.frequency.value = 800;
-    g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.13, audioCtx.currentTime + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + 0.26);
-  }catch(e){/* ignore autoplay lock issues */}
-}
-
-function openMemory(card){
-  playClick();
-
-  // set modal content
-  const src = card.dataset.img;
-  const caption = card.dataset.caption || '';
-  modalImage.src = src;
-  modalCaption.innerText = caption;
-
-  // unmute music if user hasn't yet and they clicked (interaction)
-  try{ if(music.paused) music.play().catch(()=>{}); } catch(e){}
-
-  // show modal
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-
-  // confetti burst
-  confetti({ particleCount: 40, spread: 80, origin: { y: 0.6 }, colors: ['#ff7eb3','#ffffff','#ffd700'] });
-
-  // animation: reset then show
-  modalImage.classList.remove('show');
-  void modalImage.offsetWidth; // force reflow
-  setTimeout(()=> modalImage.classList.add('show'), 10);
-}
-
-function closeModal(){
-  playClick();
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-}
-
-/* close handlers */
-modalClose.addEventListener('click', closeModal);
-modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
-document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
-
-/* ========== Floating hearts generation ========== */
-function spawnHeart(){
-  const el = document.createElement('div');
-  el.className = 'heart';
-  el.innerText = Math.random() > 0.5 ? '💖' : '✨';
-  el.style.left = (Math.random()*85 + 5) + 'vw';
-  el.style.fontSize = (Math.random()*26 + 14) + 'px';
-  el.style.animationDuration = (Math.random()*3 + 4) + 's';
-  bgHearts.appendChild(el);
-  setTimeout(()=> el.remove(), 9000);
-}
-setInterval(spawnHeart, 400);
-
-/* ========== Music toggle logic ========== */
-let musicOn = false;
-musicToggle.addEventListener('click', () => {
-  if(!musicOn){
-    music.muted = false;
-    music.play().catch(()=>{});
-    musicToggle.innerText = '🔊';
-    musicOn = true;
-  } else {
-    music.muted = true;
-    music.pause();
-    musicToggle.innerText = '🔇';
-    musicOn = false;
+function launchBalloons(){
+  const colors = ['#ff5c8a', '#e11d48', '#ffb3c8', '#ffd36b', '#ff8fab', '#c0123f'];
+  for (let i = 0; i < 18; i++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = Math.random() * 92 + 'vw';
+    b.style.background = `radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),${colors[i % colors.length]} 45%)`;
+    document.body.appendChild(b);
+    gsap.to(b, { y: -(innerHeight + 260), x: (Math.random() - .5) * 120, rotation: (Math.random() - .5) * 30,
+      duration: 4 + Math.random() * 3, delay: Math.random() * 1.2, ease: 'sine.in', onComplete: () => b.remove() });
   }
-});
-
-/* ========== Start experience & navigation helpers ========== */
-function startExperience(){
-  // scroll to letter slide smoothly
-  const letter = document.querySelector('.letter-slide');
-  if(letter) letter.scrollIntoView({behavior:'smooth'});
-  confetti({ particleCount:120, spread:120, origin:{ y:0.55 } });
 }
 
-function startMemories(){
-  const firstMemorySection = document.querySelector('.memory-section');
-  if(firstMemorySection) firstMemorySection.scrollIntoView({ behavior:'smooth' });
-  confetti({ particleCount:80, spread:80, origin:{ y:0.6 }});
+function tickReadout(){
+  const s = Math.max(0, Math.floor((Date.now() - BIRTHDAY) / 1000));
+  $('#readout').textContent = `${NEW_AGE}y · ${Math.floor(s / 86400)}d · ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
 }
 
-/* ========== Final video countdown ========== */
-let countdownStarted = false;
-function startVideoCountdown(){
-  if(countdownStarted) return;
-  countdownStarted = true;
-  let count = 10;
-  const el = document.getElementById('countdown');
-  const timer = setInterval(() => {
-    count--;
-    el.innerText = count;
-    if(count <= 0){
-      clearInterval(timer);
-      // play video (unmute)
-      try{
-        surpriseVideo.muted = false;
-        surpriseVideo.play().catch(()=>{});
-      }catch(e){}
-      document.getElementById('timer').innerText = 'Enjoy the surprise! 🎉';
-    }
-  }, 1000);
-}
-
-/* intersection observer to start countdown when final slide visible */
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(en => {
-    if(en.target.id === 'final-slide' && en.isIntersecting){
-      startVideoCountdown();
-    }
-  });
-}, { threshold: 0.6 });
-
-// observe all sections once they exist
-function observeFinal(){
-  document.querySelectorAll('section').forEach(s => obs.observe(s));
-}
-
-/* ========== Initialize everything ========== */
-renderMemories();
-observeFinal();
-
-/* Accessibility: stop video when user navigates away from final slide (optional) */
-document.addEventListener('visibilitychange', () => {
-  if(document.hidden){
-    try{ surpriseVideo.pause(); } catch(e){}
+/* ========== 3. scratch card ========== */
+(() => {
+  const cv = $('#scratchCanvas');
+  const ctx = cv.getContext('2d');
+  let done = false, down = false, moves = 0;
+  function paint(){
+    const r = cv.getBoundingClientRect();
+    const d = devicePixelRatio || 1;
+    cv.width = r.width * d; cv.height = r.height * d;
+    ctx.scale(d, d);
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, '#f5a9bd'); g.addColorStop(.5, '#ffe3ea'); g.addColorStop(1, '#e98aa6');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = '#7d1131'; ctx.textAlign = 'center';
+    ctx.font = '700 30px "Dancing Script", cursive';
+    ctx.fillText('scratch me 🎁', r.width / 2, r.height / 2);
+    ctx.globalCompositeOperation = 'destination-out';
   }
-});
+  function scratch(e){
+    const r = cv.getBoundingClientRect();
+    ctx.beginPath();
+    ctx.arc(e.clientX - r.left, e.clientY - r.top, 24, 0, Math.PI * 2);
+    ctx.fill();
+    if (++moves % 12 === 0) check();
+  }
+  function check(){
+    const { data } = ctx.getImageData(0, 0, cv.width, cv.height);
+    let clear = 0;
+    for (let i = 3; i < data.length; i += 64) if (data[i] === 0) clear++;
+    if (!done && clear / (data.length / 64) > .45){
+      done = true;
+      cv.style.opacity = 0;
+      cv.style.pointerEvents = 'none';
+      $('#scratchHint').textContent = 'screenshot this. it\'s legally binding 📜';
+      burst();
+    }
+  }
+  document.fonts.ready.then(paint);
+  cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointermove', e => down && scratch(e));
+  cv.addEventListener('pointerup', () => down = false);
+  cv.addEventListener('pointercancel', () => down = false);
+})();
+
+/* ========== 4. memories swipe stack ========== */
+(() => {
+  const stack = $('#stack');
+  const counter = $('#counter');
+  const done = $('#stackDone');
+  let idx = 0;
+  const cards = memories.map((m, i) => {
+    const c = document.createElement('div');
+    c.className = 'polaroid';
+    const media = m.vid
+      ? `<video src="videos/${m.vid}.mp4#t=0.1" muted loop playsinline preload="metadata"></video>`
+      : `<img src="photos/${m.img}.jpg" alt="" loading="${i < 3 ? 'eager' : 'lazy'}">`;
+    c.innerHTML = `<div class="tape"></div><div class="ph">${media}</div><div class="cap"></div>`;
+    c.querySelector('.cap').textContent = m.cap;
+    stack.appendChild(c);
+    return c;
+  });
+
+  function layout(){
+    cards.forEach((c, i) => {
+      const depth = i - idx;
+      c.style.zIndex = 100 - Math.abs(depth);
+      if (depth < 0) return;
+      c.style.visibility = depth > 3 ? 'hidden' : 'visible';
+      gsap.to(c, { x: 0, y: depth * 10, rotation: depth === 0 ? 0 : (i % 2 ? 1 : -1) * (2 + depth), scale: 1 - depth * .04, opacity: 1, duration: .45, ease: 'power3.out' });
+    });
+    cards.forEach((c, i) => {
+      const v = c.querySelector('video');
+      if (v) i === idx ? v.play().catch(() => {}) : v.pause();
+    });
+    counter.textContent = `${Math.min(idx + 1, cards.length)} / ${cards.length}`;
+    done.classList.toggle('show', idx >= cards.length);
+  }
+  function fling(dir){
+    if (idx >= cards.length) return;
+    const c = cards[idx];
+    gsap.to(c, { x: dir * innerWidth * 1.1, rotation: dir * 25, opacity: 0, duration: .45, ease: 'power2.in' });
+    idx++;
+    if (idx === cards.length) burst({ particleCount: 70 });
+    layout();
+  }
+  function back(){
+    if (idx === 0) return;
+    idx--;
+    gsap.set(cards[idx], { x: -innerWidth, rotation: -20, opacity: 0, visibility: 'visible' });
+    layout();
+  }
+
+  let sx = 0, sy = 0, dx = 0, drag = null, horiz = null;
+  stack.addEventListener('pointerdown', e => {
+    const c = cards[idx];
+    if (!c || !c.contains(e.target)) return;
+    drag = c; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if (horiz === null && Math.hypot(dx, dy) > 8) horiz = Math.abs(dx) > Math.abs(dy);
+    if (horiz) gsap.set(drag, { x: dx, rotation: dx / 18 });
+  });
+  const end = () => {
+    if (!drag) return;
+    if (horiz && Math.abs(dx) > 80) fling(Math.sign(dx));
+    else if (horiz === null) fling(1);   // a plain tap also moves on
+    else gsap.to(drag, { x: 0, rotation: 0, duration: .4, ease: 'back.out(2)' });
+    drag = null;
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  $('#nextBtn').onclick = () => fling(1);
+  $('#prevBtn').onclick = back;
+  $('#again').onclick = () => { idx = 0; cards.forEach(c => gsap.set(c, { x: innerWidth, opacity: 0 })); layout(); };
+  layout();
+})();
+
+/* ========== 5. quiz ========== */
+(() => {
+  let qi = 0;
+  const moods = { f: 'funny 😂', c: 'cute 🥹', r: 'romantic 💗' };
+  function show(){
+    const q = quiz[qi];
+    $('#qNum').textContent = `${qi + 1} / ${quiz.length}`;
+    $('#qMood').textContent = moods[q.m];
+    $('#qBar i').style.width = (qi / quiz.length * 100) + '%';
+    $('#qText').textContent = q.q;
+    $('#qReply').textContent = '';
+    $('#qOpts').innerHTML = '';
+    q.a.forEach(a => {
+      const b = document.createElement('button');
+      b.textContent = a;
+      b.onclick = async () => {
+        if ($('#qOpts').dataset.busy) return;
+        $('#qOpts').dataset.busy = 1;
+        b.classList.add('picked');
+        $('#qReply').textContent = q.r;
+        gsap.from('#qReply', { scale: .6, opacity: 0, duration: .4, ease: 'back.out(3)' });
+        await sleep(1600);
+        delete $('#qOpts').dataset.busy;
+        qi++;
+        if (qi < quiz.length) return show();
+        $('#qBar i').style.width = '100%';
+        $('#qNum').textContent = '27 / 27';
+        $('#qMood').textContent = 'done 🏆';
+        $('#qText').textContent = '27 / 27. Perfect score.';
+        $('#qOpts').innerHTML = '';
+        $('#qReply').textContent = 'just like you. 💗';
+        burst({ particleCount: 180, spread: 130 });
+      };
+      $('#qOpts').appendChild(b);
+    });
+    gsap.from('#qOpts button', { y: 14, opacity: 0, stagger: .07, duration: .35 });
+  }
+  show();
+})();
+
+/* ========== 6. cake ========== */
+(() => {
+  const candles = document.querySelectorAll('.candle');
+  let out = 0;
+  candles.forEach(c => c.addEventListener('click', () => {
+    if (c.classList.contains('out')) return;
+    c.classList.add('out');
+    const s = document.createElement('div');
+    s.className = 'smoke';
+    c.appendChild(s);
+    out++;
+    const line = $('#wishLine');
+    if (out < candles.length){ line.textContent = ['one down…', 'one more, blow harder 😤'][out - 1]; return; }
+    line.textContent = 'wish locked in 🔒 no refunds.';
+    burst({ particleCount: 200, spread: 140, origin: { y: .5 } });
+    launchBalloons();
+  }));
+})();
+
+/* ========== 7. chat finale (plays when scrolled into view) ========== */
+let chatRunning = false;
+async function runChat(){
+  if (chatRunning) return;
+  chatRunning = true;
+  const chat = $('#chat'), pill = $('#pill');
+  const t = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  chat.innerHTML = `<div class="when">Today ${t}</div>`;
+  for (const m of messages){
+    pill.classList.add('typingNow');
+    pill.textContent = '';
+    for (const ch of m){ pill.textContent += ch; pill.scrollLeft = pill.scrollWidth; await sleep(32); }
+    await sleep(250);
+    pill.classList.remove('typingNow');
+    pill.textContent = 'iMessage';
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    b.textContent = m;
+    chat.appendChild(b);
+    gsap.from(b, { y: 14, scale: .9, opacity: 0, duration: .35, ease: 'back.out(2)' });
+    chat.scrollTop = chat.scrollHeight;
+    await sleep(500);
+  }
+  burst({ particleCount: 120 });
+  chatRunning = false;
+}
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !$('#chat').children.length) runChat();
+}), { threshold: .6 }).observe($('#s-chat'));
+$('#replay').onclick = runChat;
+
+/* soft floating hearts */
+setInterval(() => {
+  if (document.hidden || reduced) return;
+  const h = document.createElement('div');
+  h.className = 'fh';
+  h.textContent = ['💗', '💖', '🌸', '❤️'][Math.floor(Math.random() * 4)];
+  h.style.left = Math.random() * 95 + 'vw';
+  h.style.fontSize = 12 + Math.random() * 16 + 'px';
+  h.style.animationDuration = 7 + Math.random() * 5 + 's';
+  $('#hearts').appendChild(h);
+  setTimeout(() => h.remove(), 12500);
+}, 900);
+
+/* hide the reveal scroll cue once she scrolls */
+scroller.addEventListener('scroll', () => $('#cue1').classList.remove('show'), { once: true });
 </script>
-
 </body>
 </html>
